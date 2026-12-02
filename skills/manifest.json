@@ -1,0 +1,90 @@
+{
+  "updatedAt": "2026-12-01",
+  "total": 12,
+  "skills": [
+    {
+      "id": "brand-dna-builder",
+      "category": "Foundational",
+      "label": "Brand DNA Builder (Website Scrape + Foundation)",
+      "skillPath": "skills/brand-dna-builder/SKILL.md",
+      "installed": true
+    },
+    {
+      "id": "brand-voice-profiler",
+      "category": "Foundational",
+      "label": "Brand Voice Profiler (Tone, Do/Don't, Calibration)",
+      "skillPath": "skills/brand-voice-profiler/SKILL.md",
+      "installed": true
+    },
+    {
+      "id": "icp-deep-dive",
+      "category": "Foundational",
+      "label": "ICP Deep Dive (Customer Personas & VoC Quotes)",
+      "skillPath": "skills/icp-deep-dive/SKILL.md",
+      "installed": true
+    },
+    {
+      "id": "review-audit",
+      "category": "Ads & Research",
+      "label": "Review Audit (VoC Mining & Ad-Ready Phrases)",
+      "skillPath": "skills/review-audit/SKILL.md",
+      "installed": true
+    },
+    {
+      "id": "hook-writer-meta",
+      "category": "Ads & Creative",
+      "label": "Meta Ad Hook Writer (20 Hooks / 10 DR Frameworks)",
+      "skillPath": "skills/hook-writer-meta/SKILL.md",
+      "installed": true
+    },
+    {
+      "id": "creative-brief-generator",
+      "category": "Ads & Creative",
+      "label": "Creative Brief Generator (Iteration / Test / New Concept)",
+      "skillPath": "skills/creative-brief-generator/SKILL.md",
+      "installed": true
+    },
+    {
+      "id": "static-ad-variation-engine",
+      "category": "Ads & Creative",
+      "label": "Static Ad Variation Engine (Copy + GPT Image 2 Variations)",
+      "skillPath": "skills/static-ad-variation-engine/SKILL.md",
+      "installed": true
+    },
+    {
+      "id": "ad-script-writer",
+      "category": "Ads & Creative",
+      "label": "Ad Script Writer (Produced 30-60s & UGC 15-20s Scripts)",
+      "skillPath": "skills/ad-script-writer/SKILL.md",
+      "installed": true
+    },
+    {
+      "id": "seo-agency-workflow",
+      "category": "SEO & Content",
+      "label": "SEO Agency Workflow (6-Dim Audit + 7-Point QA + Shopify Draft)",
+      "skillPath": "skills/seo-agency-workflow/SKILL.md",
+      "installed": true
+    },
+    {
+      "id": "leftglowing-pod-automation",
+      "category": "POD Production",
+      "label": "POD Design & Mockup Automation (Printify Swatch + Steam-Iron Flatlay)",
+      "skillPath": "skills/leftglowing-pod-automation/SKILL.md",
+      "installed": true
+    },
+    {
+      "id": "scale-creative-strategy-playbook",
+      "category": "Ads & Creative Strategy",
+      "label": "SCALE Creative Strategy & Paid Social Playbook (6-Course Master Skill)",
+      "skillPath": "skills/scale-creative-strategy-playbook/SKILL.md",
+      "installed": true
+    },
+    {
+      "id": "dtc-landing-page-and-klaviyo-email",
+      "category": "CRO & Email Retention",
+      "label": "DTC Landing Page (Listicle/Advertorial -> Shopify) & 600px Klaviyo Email",
+      "skillPath": "skills/dtc-landing-page-and-klaviyo-email/SKILL.md",
+      "installed": true
+    }
+  ]
+}

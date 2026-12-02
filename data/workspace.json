@@ -1,0 +1,1500 @@
+{
+  "workspaceName": "Mushroom Bot",
+  "activeBrandId": "brand-main",
+  "brands": [
+    {
+      "id": "brand-main",
+      "name": "Mushroom Studio",
+      "storeDomain": "mushroom-studio.myshopify.com"
+    },
+    {
+      "id": "brand-secondary",
+      "name": "Quiet Cotton Co.",
+      "storeDomain": "quiet-cotton.myshopify.com"
+    }
+  ],
+  "ownerEmail": "founder@mushroombot.app",
+  "plan": "scale",
+  "monthlyQuota": 5000,
+  "monthlyUsed": 52,
+  "brandInkLight": "#2C241E",
+  "brandInkDark": "#EDE5D5",
+  "brandSettings": {
+    "brandName": "Left Glowing",
+    "garmentBlankId": "cc-1717",
+    "garmentName": "Comfort Colors 1717",
+    "printifyBlueprintId": 706,
+    "printifyProviderId": 39,
+    "providerName": "SwiftPOD (USA)",
+    "enabledSizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "maxPrintWidth": 38.05,
+    "maxPrintUnit": "cm",
+    "palette": [
+      {
+        "name": "Pepper",
+        "hex": "#5F605B",
+        "isDark": true
+      },
+      {
+        "name": "Black",
+        "hex": "#202022",
+        "isDark": true
+      },
+      {
+        "name": "Espresso",
+        "hex": "#553C36",
+        "isDark": true
+      },
+      {
+        "name": "Moss",
+        "hex": "#4D5D4E",
+        "isDark": true
+      },
+      {
+        "name": "Ivory",
+        "hex": "#F1ECE1",
+        "isDark": false
+      },
+      {
+        "name": "Butter",
+        "hex": "#F5E1A4",
+        "isDark": false
+      },
+      {
+        "name": "Khaki",
+        "hex": "#A09074",
+        "isDark": false
+      },
+      {
+        "name": "Bay",
+        "hex": "#94A596",
+        "isDark": false
+      },
+      {
+        "name": "Chalky Mint",
+        "hex": "#5CB8B2",
+        "isDark": false
+      }
+    ],
+    "defaultMockupOpacity": 0.88,
+    "sizePricesCents": {
+      "S": 3595,
+      "M": 3595,
+      "L": 3595,
+      "XL": 3595,
+      "2XL": 3695,
+      "3XL": 3795,
+      "4XL": 3895
+    },
+    "compareAtEnabled": true,
+    "compareAtMarkupCents": 1000,
+    "titlePrefix": "",
+    "titleSuffix": "T-shirt",
+    "aiProductTitles": false,
+    "descriptionHtml": "<p>Garment-dyed 100% ring-spun <strong>Comfort Colors® 1717</strong> heavyweight cotton. Relaxed boxy fit, pre-shrunk.</p>",
+    "publishMode": "full-auto",
+    "productPageTemplate": "Default product page",
+    "shippingProfile": "Standard: Printify Choice - US Facility",
+    "salesChannels": {
+      "onlineStore": true,
+      "shop": true,
+      "facebookInstagram": true
+    },
+    "autoSwatchMetaobjects": true
+  },
+  "connections": {
+    "printify": {
+      "connected": true,
+      "mode": "live",
+      "shopId": "25093171",
+      "shopName": "Left Glowing",
+      "apiTokenMasked": "saved_••••0T5Q"
+    },
+    "shopify": {
+      "connected": true,
+      "mode": "live",
+      "shopDomain": "mushroom-studio.myshopify.com",
+      "storeName": "Mushroom Studio Store",
+      "accessTokenMasked": "shpat_sandbox_••••••••3c1f"
+    }
+  },
+  "designs": [
+    {
+      "id": "ds-mx3dw3na-v1rr",
+      "skuCode": "MB-NEW-798",
+      "originalFileName": "Untitled Project - AI Image board (5).png",
+      "title": "Untitled Project   AI Image Board (5)",
+      "pillar": "NEW",
+      "garmentTrack": "single",
+      "originalUrl": "/api/files/uploads/ds-mx3dw3na-v1rr_orig.png",
+      "lightPngUrl": "/api/files/uploads/ds-mx3dw3na-v1rr_CLEAN_1080.png?v=1796133272046",
+      "darkPngUrl": "/api/files/uploads/ds-mx3dw3na-v1rr_CLEAN_1080.png?v=1796133272046",
+      "width": 1080,
+      "height": 1080,
+      "aiHeadline": "UNTITLED PROJECT   AI IMAGE BOARD (5)",
+      "aiDescription": "Untitled Project   AI Image Board (5) T-shirt — Comfort Colors 1717 heavyweight cotton.",
+      "aiTags": [
+        "new",
+        "comfort colors 1717",
+        "garment dyed"
+      ],
+      "keptColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "droppedColors": [
+        {
+          "color": "Ivory",
+          "reason": "ink contrast too low on Ivory (2.14:1)"
+        },
+        {
+          "color": "Bay",
+          "reason": "ink contrast too low on Bay (1.14:1)"
+        }
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dw3na-v1rr_black.jpg?v=1796133272046"
+      },
+      "timeline": [
+        {
+          "step": "File opened and measured",
+          "detail": "Untitled Project - AI Image board (5).png · Normalized to 1,080 × 1,080px",
+          "status": "ok"
+        },
+        {
+          "step": "Auto background removed",
+          "detail": "Stripped solid background (#000000) while keeping full-color artwork",
+          "status": "ok"
+        },
+        {
+          "step": "Tested on your 6 colors (FG #947753)",
+          "detail": "Kept 4 of 6 · ink contrast too low on Bay (1.89:1)",
+          "status": "warn"
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-11-30T14:49:19.120Z"
+    },
+    {
+      "id": "ds-mx3dvqkf-jn6z",
+      "skuCode": "MB-NEW-846",
+      "originalFileName": "Gemini_Generated_Image_i9njgvi9njgvi9nj.png",
+      "title": "Gemini Generated Image I9njgvi9njgvi9nj",
+      "pillar": "NEW",
+      "garmentTrack": "single",
+      "originalUrl": "/api/files/uploads/ds-mx3dvqkf-jn6z_orig.png",
+      "lightPngUrl": "/api/files/uploads/ds-mx3dvqkf-jn6z_CLEAN_1080.png?v=1796133272342",
+      "darkPngUrl": "/api/files/uploads/ds-mx3dvqkf-jn6z_CLEAN_1080.png?v=1796133272342",
+      "width": 1080,
+      "height": 1080,
+      "aiHeadline": "GEMINI GENERATED IMAGE I9NJGVI9NJGVI9NJ",
+      "aiDescription": "Gemini Generated Image I9njgvi9njgvi9nj T-shirt — Comfort Colors 1717 heavyweight cotton.",
+      "aiTags": [
+        "new",
+        "comfort colors 1717",
+        "garment dyed"
+      ],
+      "keptColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "droppedColors": [
+        {
+          "color": "Ivory",
+          "reason": "ink contrast too low on Ivory (2.11:1)"
+        },
+        {
+          "color": "Bay",
+          "reason": "ink contrast too low on Bay (1.12:1)"
+        }
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dvqkf-jn6z_black.jpg?v=1796133272342"
+      },
+      "timeline": [
+        {
+          "step": "File opened and measured",
+          "detail": "Gemini_Generated_Image_i9njgvi9njgvi9nj.png · Normalized to 1,080 × 1,080px",
+          "status": "ok"
+        },
+        {
+          "step": "Auto background removed",
+          "detail": "Stripped solid background (#1c1814) while keeping full-color artwork",
+          "status": "ok"
+        },
+        {
+          "step": "Tested on your 6 colors (FG #cd9574)",
+          "detail": "Kept 4 of 6 · ink contrast too low on Ivory (2.19:1)",
+          "status": "warn"
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-11-30T14:49:01.857Z"
+    },
+    {
+      "id": "ds-mx3dpo57-e1u5",
+      "skuCode": "MB-NEW-339",
+      "originalFileName": "Untitled Project - AI Image board (7).png",
+      "title": "Untitled Project   AI Image Board (7)",
+      "pillar": "NEW",
+      "garmentTrack": "single",
+      "originalUrl": "/api/files/uploads/ds-mx3dpo57-e1u5_orig.png",
+      "lightPngUrl": "/api/files/uploads/ds-mx3dpo57-e1u5_CLEAN_1080.png?v=1796133272782",
+      "darkPngUrl": "/api/files/uploads/ds-mx3dpo57-e1u5_CLEAN_1080.png?v=1796133272782",
+      "width": 1080,
+      "height": 1080,
+      "aiHeadline": "UNTITLED PROJECT   AI IMAGE BOARD (7)",
+      "aiDescription": "Untitled Project   AI Image Board (7) T-shirt — Comfort Colors 1717 heavyweight cotton. Calibrated via Mushroom Bot.",
+      "aiTags": [
+        "new",
+        "comfort colors 1717",
+        "garment dyed"
+      ],
+      "keptColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "droppedColors": [
+        {
+          "color": "Ivory",
+          "reason": "ink contrast too low on Ivory (2.19:1)"
+        },
+        {
+          "color": "Bay",
+          "reason": "ink contrast too low on Bay (1.17:1)"
+        }
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dpo57-e1u5_black.jpg?v=1796133272782"
+      },
+      "timeline": [
+        {
+          "step": "File opened and measured",
+          "detail": "Untitled Project - AI Image board (7).png · Normalized to 1,080 × 1,080px",
+          "status": "ok"
+        },
+        {
+          "step": "Original alpha preserved",
+          "detail": "Direct transparent PNG",
+          "status": "ok"
+        },
+        {
+          "step": "Single-track original colors",
+          "detail": "Retained original artwork ink across all colors",
+          "status": "ok"
+        },
+        {
+          "step": "Tested on your 6 colors",
+          "detail": "Kept 2 of 6 · ink contrast too low on Pepper (1.34:1)",
+          "status": "warn"
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-11-30T14:44:19.048Z"
+    },
+    {
+      "id": "ds-mx3dpomk-97ak",
+      "skuCode": "MB-NEW-553",
+      "originalFileName": "Untitled Project - AI Image board (6).png",
+      "title": "Untitled Project   AI Image Board (6)",
+      "pillar": "NEW",
+      "garmentTrack": "single",
+      "originalUrl": "/api/files/uploads/ds-mx3dpomk-97ak_orig.png",
+      "lightPngUrl": "/api/files/uploads/ds-mx3dpomk-97ak_CLEAN_1080.png?v=1796133273126",
+      "darkPngUrl": "/api/files/uploads/ds-mx3dpomk-97ak_CLEAN_1080.png?v=1796133273126",
+      "width": 1080,
+      "height": 1080,
+      "aiHeadline": "UNTITLED PROJECT   AI IMAGE BOARD (6)",
+      "aiDescription": "Untitled Project   AI Image Board (6) T-shirt — Comfort Colors 1717 heavyweight cotton. Calibrated via Mushroom Bot.",
+      "aiTags": [
+        "new",
+        "comfort colors 1717",
+        "garment dyed"
+      ],
+      "keptColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "droppedColors": [
+        {
+          "color": "Ivory",
+          "reason": "ink contrast too low on Ivory (2.07:1)"
+        },
+        {
+          "color": "Bay",
+          "reason": "ink contrast too low on Bay (1.1:1)"
+        }
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dpomk-97ak_black.jpg?v=1796133273126"
+      },
+      "timeline": [
+        {
+          "step": "File opened and measured",
+          "detail": "Untitled Project - AI Image board (6).png · Normalized to 1,080 × 1,080px",
+          "status": "ok"
+        },
+        {
+          "step": "Original alpha preserved",
+          "detail": "Direct transparent PNG",
+          "status": "ok"
+        },
+        {
+          "step": "Single-track original colors",
+          "detail": "Retained original artwork ink across all colors",
+          "status": "ok"
+        },
+        {
+          "step": "Tested on your 6 colors",
+          "detail": "Kept 2 of 6 · ink contrast too low on Pepper (1.34:1)",
+          "status": "warn"
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-11-30T14:44:19.465Z"
+    },
+    {
+      "id": "ds-mx3dpoy3-srpt",
+      "skuCode": "MB-NEW-823",
+      "originalFileName": "Gemini_Generated_Image_iavd7tiavd7tiavd.png",
+      "title": "Gemini Generated Image Iavd7tiavd7tiavd",
+      "pillar": "NEW",
+      "garmentTrack": "single",
+      "originalUrl": "/api/files/uploads/ds-mx3dpoy3-srpt_orig.png",
+      "lightPngUrl": "/api/files/uploads/ds-mx3dpoy3-srpt_CLEAN_1080.png?v=1796133273357",
+      "darkPngUrl": "/api/files/uploads/ds-mx3dpoy3-srpt_CLEAN_1080.png?v=1796133273357",
+      "width": 1080,
+      "height": 1080,
+      "aiHeadline": "GEMINI GENERATED IMAGE IAVD7TIAVD7TIAVD",
+      "aiDescription": "Gemini Generated Image Iavd7tiavd7tiavd T-shirt — Comfort Colors 1717 heavyweight cotton. Calibrated via Mushroom Bot.",
+      "aiTags": [
+        "new",
+        "comfort colors 1717",
+        "garment dyed"
+      ],
+      "keptColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "droppedColors": [
+        {
+          "color": "Ivory",
+          "reason": "ink contrast too low on Ivory (1.72:1)"
+        },
+        {
+          "color": "Bay",
+          "reason": "ink contrast too low on Bay (1.09:1)"
+        }
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dpoy3-srpt_black.jpg?v=1796133273357"
+      },
+      "timeline": [
+        {
+          "step": "File opened and measured",
+          "detail": "Gemini_Generated_Image_iavd7tiavd7tiavd.png · Normalized to 1,080 × 1,080px",
+          "status": "ok"
+        },
+        {
+          "step": "Original alpha preserved",
+          "detail": "Direct transparent PNG",
+          "status": "ok"
+        },
+        {
+          "step": "Single-track original colors",
+          "detail": "Retained original artwork ink across all colors",
+          "status": "ok"
+        },
+        {
+          "step": "Tested on your 6 colors",
+          "detail": "Kept 2 of 6 · ink contrast too low on Pepper (1.34:1)",
+          "status": "warn"
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-11-30T14:44:19.684Z"
+    },
+    {
+      "id": "ds-mx3dpp47-pos3",
+      "skuCode": "MB-NEW-662",
+      "originalFileName": "Gemini_Generated_Image_nk7wwdnk7wwdnk7w.png",
+      "title": "Gemini Generated Image Nk7wwdnk7wwdnk7w",
+      "pillar": "NEW",
+      "garmentTrack": "single",
+      "originalUrl": "/api/files/uploads/ds-mx3dpp47-pos3_orig.png",
+      "lightPngUrl": "/api/files/uploads/ds-mx3dpp47-pos3_CLEAN_1080.png?v=1796133273643",
+      "darkPngUrl": "/api/files/uploads/ds-mx3dpp47-pos3_CLEAN_1080.png?v=1796133273643",
+      "width": 1080,
+      "height": 1080,
+      "aiHeadline": "GEMINI GENERATED IMAGE NK7WWDNK7WWDNK7W",
+      "aiDescription": "Gemini Generated Image Nk7wwdnk7wwdnk7w T-shirt — Comfort Colors 1717 heavyweight cotton. Calibrated via Mushroom Bot.",
+      "aiTags": [
+        "new",
+        "comfort colors 1717",
+        "garment dyed"
+      ],
+      "keptColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "droppedColors": [
+        {
+          "color": "Ivory",
+          "reason": "ink contrast too low on Ivory (1.31:1)"
+        },
+        {
+          "color": "Bay",
+          "reason": "ink contrast too low on Bay (1.43:1)"
+        }
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dpp47-pos3_black.jpg?v=1796133273643"
+      },
+      "timeline": [
+        {
+          "step": "File opened and measured",
+          "detail": "Gemini_Generated_Image_nk7wwdnk7wwdnk7w.png · Normalized to 1,080 × 1,080px",
+          "status": "ok"
+        },
+        {
+          "step": "Original alpha preserved",
+          "detail": "Direct transparent PNG",
+          "status": "ok"
+        },
+        {
+          "step": "Single-track original colors",
+          "detail": "Retained original artwork ink across all colors",
+          "status": "ok"
+        },
+        {
+          "step": "Tested on your 6 colors",
+          "detail": "Kept 2 of 6 · ink contrast too low on Pepper (1.34:1)",
+          "status": "warn"
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-11-30T14:44:19.946Z"
+    },
+    {
+      "id": "ds-mx3dppbr-oepi",
+      "skuCode": "MB-NEW-582",
+      "originalFileName": "Untitled Project - AI Image board (5).png",
+      "title": "Untitled Project   AI Image Board (5)",
+      "pillar": "NEW",
+      "garmentTrack": "single",
+      "originalUrl": "/api/files/uploads/ds-mx3dppbr-oepi_orig.png",
+      "lightPngUrl": "/api/files/uploads/ds-mx3dppbr-oepi_CLEAN_1080.png?v=1796133274087",
+      "darkPngUrl": "/api/files/uploads/ds-mx3dppbr-oepi_CLEAN_1080.png?v=1796133274087",
+      "width": 1080,
+      "height": 1080,
+      "aiHeadline": "UNTITLED PROJECT   AI IMAGE BOARD (5)",
+      "aiDescription": "Untitled Project   AI Image Board (5) T-shirt — Comfort Colors 1717 heavyweight cotton. Calibrated via Mushroom Bot.",
+      "aiTags": [
+        "new",
+        "comfort colors 1717",
+        "garment dyed"
+      ],
+      "keptColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "droppedColors": [
+        {
+          "color": "Ivory",
+          "reason": "ink contrast too low on Ivory (2.14:1)"
+        },
+        {
+          "color": "Bay",
+          "reason": "ink contrast too low on Bay (1.14:1)"
+        }
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dppbr-oepi_black.jpg?v=1796133274087"
+      },
+      "timeline": [
+        {
+          "step": "File opened and measured",
+          "detail": "Untitled Project - AI Image board (5).png · Normalized to 1,080 × 1,080px",
+          "status": "ok"
+        },
+        {
+          "step": "Original alpha preserved",
+          "detail": "Direct transparent PNG",
+          "status": "ok"
+        },
+        {
+          "step": "Single-track original colors",
+          "detail": "Retained original artwork ink across all colors",
+          "status": "ok"
+        },
+        {
+          "step": "Tested on your 6 colors",
+          "detail": "Kept 2 of 6 · ink contrast too low on Pepper (1.34:1)",
+          "status": "warn"
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-11-30T14:44:20.567Z"
+    },
+    {
+      "id": "ds-mx3dp29h-bq50",
+      "skuCode": "MB-NEW-628",
+      "originalFileName": "复古四行瑜伽狗狗字样.png",
+      "title": "复古四行瑜伽狗狗字样",
+      "pillar": "NEW",
+      "garmentTrack": "single",
+      "originalUrl": "/api/files/uploads/ds-mx3dp29h-bq50_orig.png",
+      "lightPngUrl": "/api/files/uploads/ds-mx3dp29h-bq50_CLEAN_1080.png?v=1796133274271",
+      "darkPngUrl": "/api/files/uploads/ds-mx3dp29h-bq50_CLEAN_1080.png?v=1796133274271",
+      "width": 1080,
+      "height": 1080,
+      "aiHeadline": "复古四行瑜伽狗狗字样",
+      "aiDescription": "复古四行瑜伽狗狗字样 T-shirt — Comfort Colors 1717 heavyweight cotton. Calibrated via Mushroom Bot.",
+      "aiTags": [
+        "new",
+        "comfort colors 1717",
+        "garment dyed"
+      ],
+      "keptColors": [
+        "Pepper",
+        "Black",
+        "Espresso"
+      ],
+      "droppedColors": [
+        {
+          "color": "Ivory",
+          "reason": "ink contrast too low on Ivory (2.35:1)"
+        },
+        {
+          "color": "Bay",
+          "reason": "ink contrast too low on Bay (1.25:1)"
+        },
+        {
+          "color": "Moss",
+          "reason": "ink contrast too low on Moss (2.53:1)"
+        }
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dp29h-bq50_black.jpg?v=1796133274271"
+      },
+      "timeline": [
+        {
+          "step": "File opened and measured",
+          "detail": "复古四行瑜伽狗狗字样.png · Normalized to 1,080 × 1,080px",
+          "status": "ok"
+        },
+        {
+          "step": "Original alpha preserved",
+          "detail": "Direct transparent PNG",
+          "status": "ok"
+        },
+        {
+          "step": "Single-track original colors",
+          "detail": "Retained original artwork ink across all colors",
+          "status": "ok"
+        },
+        {
+          "step": "Tested on your 6 colors",
+          "detail": "Kept 2 of 6 · ink contrast too low on Pepper (1.34:1)",
+          "status": "warn"
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-11-30T14:43:50.192Z"
+    },
+    {
+      "id": "ds-mx3dp2cw-8unt",
+      "skuCode": "MB-NEW-875",
+      "originalFileName": "未命名的设计 (4).png",
+      "title": "未命名的设计 (4)",
+      "pillar": "NEW",
+      "garmentTrack": "single",
+      "originalUrl": "/api/files/uploads/ds-mx3dp2cw-8unt_orig.png",
+      "lightPngUrl": "/api/files/uploads/ds-mx3dp2cw-8unt_CLEAN_1080.png?v=1796133274393",
+      "darkPngUrl": "/api/files/uploads/ds-mx3dp2cw-8unt_CLEAN_1080.png?v=1796133274393",
+      "width": 1080,
+      "height": 1080,
+      "aiHeadline": "未命名的设计 (4)",
+      "aiDescription": "未命名的设计 (4) T-shirt — Comfort Colors 1717 heavyweight cotton. Calibrated via Mushroom Bot.",
+      "aiTags": [
+        "new",
+        "comfort colors 1717",
+        "garment dyed"
+      ],
+      "keptColors": [
+        "Ivory",
+        "Pepper",
+        "Black",
+        "Espresso"
+      ],
+      "droppedColors": [
+        {
+          "color": "Bay",
+          "reason": "ink contrast too low on Bay (1.63:1)"
+        },
+        {
+          "color": "Moss",
+          "reason": "ink contrast too low on Moss (1.95:1)"
+        }
+      ],
+      "renderedMockups": {
+        "Ivory": "/api/files/output/comp_ds-mx3dp2cw-8unt_ivory.jpg?v=1796133274356",
+        "Black": "/api/files/output/comp_ds-mx3dp2cw-8unt_black.jpg?v=1796133274393"
+      },
+      "timeline": [
+        {
+          "step": "File opened and measured",
+          "detail": "未命名的设计 (4).png · Normalized to 1,080 × 1,080px",
+          "status": "ok"
+        },
+        {
+          "step": "Original alpha preserved",
+          "detail": "Direct transparent PNG",
+          "status": "ok"
+        },
+        {
+          "step": "Single-track original colors",
+          "detail": "Retained original artwork ink across all colors",
+          "status": "ok"
+        },
+        {
+          "step": "Tested on your 6 colors",
+          "detail": "Kept 2 of 6 · ink contrast too low on Pepper (1.34:1)",
+          "status": "warn"
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-11-30T14:43:50.275Z"
+    },
+    {
+      "id": "ds-mx3dp2f7-t7t7",
+      "skuCode": "MB-NEW-304",
+      "originalFileName": "普拉提后更温柔字样.png",
+      "title": "普拉提后更温柔字样",
+      "pillar": "NEW",
+      "garmentTrack": "single",
+      "originalUrl": "/api/files/uploads/ds-mx3dp2f7-t7t7_orig.png",
+      "lightPngUrl": "/api/files/uploads/ds-mx3dp2f7-t7t7_CLEAN_1080.png?v=1796133274540",
+      "darkPngUrl": "/api/files/uploads/ds-mx3dp2f7-t7t7_CLEAN_1080.png?v=1796133274540",
+      "width": 1080,
+      "height": 1080,
+      "aiHeadline": "普拉提后更温柔字样",
+      "aiDescription": "普拉提后更温柔字样 T-shirt — Comfort Colors 1717 heavyweight cotton. Calibrated via Mushroom Bot.",
+      "aiTags": [
+        "new",
+        "comfort colors 1717",
+        "garment dyed"
+      ],
+      "keptColors": [
+        "Ivory",
+        "Pepper",
+        "Black",
+        "Espresso"
+      ],
+      "droppedColors": [
+        {
+          "color": "Bay",
+          "reason": "ink contrast too low on Bay (1.66:1)"
+        },
+        {
+          "color": "Moss",
+          "reason": "ink contrast too low on Moss (1.91:1)"
+        }
+      ],
+      "renderedMockups": {
+        "Ivory": "/api/files/output/comp_ds-mx3dp2f7-t7t7_ivory.jpg?v=1796133274501",
+        "Black": "/api/files/output/comp_ds-mx3dp2f7-t7t7_black.jpg?v=1796133274540"
+      },
+      "timeline": [
+        {
+          "step": "File opened and measured",
+          "detail": "普拉提后更温柔字样.png · Normalized to 1,080 × 1,080px",
+          "status": "ok"
+        },
+        {
+          "step": "Original alpha preserved",
+          "detail": "Direct transparent PNG",
+          "status": "ok"
+        },
+        {
+          "step": "Single-track original colors",
+          "detail": "Retained original artwork ink across all colors",
+          "status": "ok"
+        },
+        {
+          "step": "Tested on your 6 colors",
+          "detail": "Kept 2 of 6 · ink contrast too low on Pepper (1.34:1)",
+          "status": "warn"
+        }
+      ],
+      "status": "live",
+      "createdAt": "2026-11-30T14:43:50.374Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-ds-mx3dw3na-v1rr",
+      "designId": "ds-mx3dw3na-v1rr",
+      "skuCode": "MB-NEW-798",
+      "baseName": "Untitled Project   AI Image Board (5)",
+      "fullTitle": "Untitled Project   AI Image Board (5) T-shirt",
+      "shopifyHandle": "untitled-project-ai-image-board-5-t-shirt",
+      "status": "live",
+      "leadColor": "Black",
+      "activeColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dw3na-v1rr_black.jpg?v=1796133272046"
+      },
+      "fromPriceCents": 3595,
+      "placement": {
+        "scale": 0.42,
+        "xOffset": 0,
+        "yRatio": 0.25,
+        "rotateDeg": 0
+      },
+      "printifyProductId": "pfy_na-v1rr",
+      "shopifyProductId": "gid://shopify/Product/8100071873314",
+      "updatedAt": "2026-12-01T16:06:47.771Z"
+    },
+    {
+      "id": "prod-ds-mx3dvqkf-jn6z",
+      "designId": "ds-mx3dvqkf-jn6z",
+      "skuCode": "MB-NEW-846",
+      "baseName": "Gemini Generated Image I9njgvi9njgvi9nj",
+      "fullTitle": "Gemini Generated Image I9njgvi9njgvi9nj T-shirt",
+      "shopifyHandle": "gemini-generated-image-i9njgvi9njgvi9nj-t-shirt",
+      "status": "live",
+      "leadColor": "Black",
+      "activeColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dvqkf-jn6z_black.jpg?v=1796133272342"
+      },
+      "fromPriceCents": 3595,
+      "placement": {
+        "scale": 0.42,
+        "xOffset": 0,
+        "yRatio": 0.25,
+        "rotateDeg": 0
+      },
+      "printifyProductId": "pfy_kf-jn6z",
+      "shopifyProductId": "gid://shopify/Product/8100069793592",
+      "updatedAt": "2026-12-01T16:06:47.820Z"
+    },
+    {
+      "id": "prod-ds-mx3dpo57-e1u5",
+      "designId": "ds-mx3dpo57-e1u5",
+      "skuCode": "MB-NEW-339",
+      "baseName": "Untitled Project   AI Image Board (7)",
+      "fullTitle": "Untitled Project   AI Image Board (7) T-shirt",
+      "shopifyHandle": "untitled-project-ai-image-board-7-t-shirt",
+      "status": "live",
+      "leadColor": "Black",
+      "activeColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dpo57-e1u5_black.jpg?v=1796133272782"
+      },
+      "fromPriceCents": 3595,
+      "placement": {
+        "scale": 0.44,
+        "xOffset": 0,
+        "yRatio": 0.25,
+        "rotateDeg": 0
+      },
+      "printifyProductId": "pfy_57-e1u5",
+      "shopifyProductId": "gid://shopify/Product/8100080775342",
+      "updatedAt": "2026-12-01T16:06:47.879Z"
+    },
+    {
+      "id": "prod-ds-mx3dpomk-97ak",
+      "designId": "ds-mx3dpomk-97ak",
+      "skuCode": "MB-NEW-553",
+      "baseName": "Untitled Project   AI Image Board (6)",
+      "fullTitle": "Untitled Project   AI Image Board (6) T-shirt",
+      "shopifyHandle": "untitled-project-ai-image-board-6-t-shirt",
+      "status": "live",
+      "leadColor": "Black",
+      "activeColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dpomk-97ak_black.jpg?v=1796133273126"
+      },
+      "fromPriceCents": 3595,
+      "placement": {
+        "scale": 0.44,
+        "xOffset": 0,
+        "yRatio": 0.25,
+        "rotateDeg": 0
+      },
+      "printifyProductId": "pfy_mk-97ak",
+      "shopifyProductId": "gid://shopify/Product/8100038770504",
+      "updatedAt": "2026-12-01T16:06:47.928Z"
+    },
+    {
+      "id": "prod-ds-mx3dpoy3-srpt",
+      "designId": "ds-mx3dpoy3-srpt",
+      "skuCode": "MB-NEW-823",
+      "baseName": "Gemini Generated Image Iavd7tiavd7tiavd",
+      "fullTitle": "Gemini Generated Image Iavd7tiavd7tiavd T-shirt",
+      "shopifyHandle": "gemini-generated-image-iavd7tiavd7tiavd-t-shirt",
+      "status": "live",
+      "leadColor": "Black",
+      "activeColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dpoy3-srpt_black.jpg?v=1796133273357"
+      },
+      "fromPriceCents": 3595,
+      "placement": {
+        "scale": 0.44,
+        "xOffset": 0,
+        "yRatio": 0.25,
+        "rotateDeg": 0
+      },
+      "printifyProductId": "pfy_y3-srpt",
+      "shopifyProductId": "gid://shopify/Product/8100003325403",
+      "updatedAt": "2026-12-01T16:06:47.983Z"
+    },
+    {
+      "id": "prod-ds-mx3dpp47-pos3",
+      "designId": "ds-mx3dpp47-pos3",
+      "skuCode": "MB-NEW-662",
+      "baseName": "Gemini Generated Image Nk7wwdnk7wwdnk7w",
+      "fullTitle": "Gemini Generated Image Nk7wwdnk7wwdnk7w T-shirt",
+      "shopifyHandle": "gemini-generated-image-nk7wwdnk7wwdnk7w-t-shirt",
+      "status": "live",
+      "leadColor": "Black",
+      "activeColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dpp47-pos3_black.jpg?v=1796133273643"
+      },
+      "fromPriceCents": 3595,
+      "placement": {
+        "scale": 0.44,
+        "xOffset": 0,
+        "yRatio": 0.25,
+        "rotateDeg": 0
+      },
+      "printifyProductId": "pfy_47-pos3",
+      "shopifyProductId": "gid://shopify/Product/8100086446367",
+      "updatedAt": "2026-12-01T16:06:48.027Z"
+    },
+    {
+      "id": "prod-ds-mx3dppbr-oepi",
+      "designId": "ds-mx3dppbr-oepi",
+      "skuCode": "MB-NEW-582",
+      "baseName": "Untitled Project   AI Image Board (5)",
+      "fullTitle": "Untitled Project   AI Image Board (5) T-shirt",
+      "shopifyHandle": "untitled-project-ai-image-board-5-t-shirt",
+      "status": "live",
+      "leadColor": "Black",
+      "activeColors": [
+        "Pepper",
+        "Black",
+        "Espresso",
+        "Moss"
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dppbr-oepi_black.jpg?v=1796133274087"
+      },
+      "fromPriceCents": 3595,
+      "placement": {
+        "scale": 0.44,
+        "xOffset": 0,
+        "yRatio": 0.25,
+        "rotateDeg": 0
+      },
+      "printifyProductId": "pfy_br-oepi",
+      "shopifyProductId": "gid://shopify/Product/8100092025646",
+      "updatedAt": "2026-12-01T16:06:48.075Z"
+    },
+    {
+      "id": "prod-ds-mx3dp29h-bq50",
+      "designId": "ds-mx3dp29h-bq50",
+      "skuCode": "MB-NEW-628",
+      "baseName": "复古四行瑜伽狗狗字样",
+      "fullTitle": "复古四行瑜伽狗狗字样 T-shirt",
+      "shopifyHandle": "t-shirt",
+      "status": "live",
+      "leadColor": "Black",
+      "activeColors": [
+        "Pepper",
+        "Black",
+        "Espresso"
+      ],
+      "renderedMockups": {
+        "Black": "/api/files/output/comp_ds-mx3dp29h-bq50_black.jpg?v=1796133274271"
+      },
+      "fromPriceCents": 3595,
+      "placement": {
+        "scale": 0.44,
+        "xOffset": 0,
+        "yRatio": 0.25,
+        "rotateDeg": 0
+      },
+      "printifyProductId": "pfy_9h-bq50",
+      "shopifyProductId": "gid://shopify/Product/8100068930654",
+      "updatedAt": "2026-12-01T16:06:48.113Z"
+    },
+    {
+      "id": "prod-ds-mx3dp2cw-8unt",
+      "designId": "ds-mx3dp2cw-8unt",
+      "skuCode": "MB-NEW-875",
+      "baseName": "未命名的设计 (4)",
+      "fullTitle": "未命名的设计 (4) T-shirt",
+      "shopifyHandle": "4-t-shirt",
+      "status": "live",
+      "leadColor": "Ivory",
+      "activeColors": [
+        "Ivory",
+        "Pepper",
+        "Black",
+        "Espresso"
+      ],
+      "renderedMockups": {
+        "Ivory": "/api/files/output/comp_ds-mx3dp2cw-8unt_ivory.jpg?v=1796133274356",
+        "Black": "/api/files/output/comp_ds-mx3dp2cw-8unt_black.jpg?v=1796133274393"
+      },
+      "fromPriceCents": 3595,
+      "placement": {
+        "scale": 0.44,
+        "xOffset": 0,
+        "yRatio": 0.25,
+        "rotateDeg": 0
+      },
+      "printifyProductId": "pfy_cw-8unt",
+      "shopifyProductId": "gid://shopify/Product/8100025117058",
+      "updatedAt": "2026-12-01T16:06:48.195Z"
+    },
+    {
+      "id": "prod-ds-mx3dp2f7-t7t7",
+      "designId": "ds-mx3dp2f7-t7t7",
+      "skuCode": "MB-NEW-304",
+      "baseName": "普拉提后更温柔字样",
+      "fullTitle": "普拉提后更温柔字样 T-shirt",
+      "shopifyHandle": "t-shirt",
+      "status": "live",
+      "leadColor": "Ivory",
+      "activeColors": [
+        "Ivory",
+        "Pepper",
+        "Black",
+        "Espresso"
+      ],
+      "renderedMockups": {
+        "Ivory": "/api/files/output/comp_ds-mx3dp2f7-t7t7_ivory.jpg?v=1796133274501",
+        "Black": "/api/files/output/comp_ds-mx3dp2f7-t7t7_black.jpg?v=1796133274540"
+      },
+      "fromPriceCents": 3595,
+      "placement": {
+        "scale": 0.44,
+        "xOffset": 0,
+        "yRatio": 0.25,
+        "rotateDeg": 0
+      },
+      "printifyProductId": "pfy_f7-t7t7",
+      "shopifyProductId": "gid://shopify/Product/8100082645524",
+      "updatedAt": "2026-12-01T16:06:48.277Z"
+    }
+  ],
+  "mockupTemplates": [
+    {
+      "id": "mk-pepper-5f605b",
+      "name": "CC1717 Pepper (#5F605B) Cream Sherpa Flatlay",
+      "garmentColor": "Pepper",
+      "garmentHex": "#5F605B",
+      "isDarkGarment": true,
+      "imageUrl": "/api/files/mockups/mk-pepper-5f605b.jpg",
+      "blendMode": "normal",
+      "blendOpacity": 0.94,
+      "scale": 0.42,
+      "xOffset": 0,
+      "yRatio": 0.205,
+      "enabled": true
+    },
+    {
+      "id": "mk-ivory",
+      "name": "Comfort Colors 1717 · Ivory",
+      "garmentColor": "Ivory",
+      "garmentHex": "#F1ECE1",
+      "isDarkGarment": false,
+      "imageUrl": "/api/files/mockups/mk-ivory.jpg",
+      "blendMode": "multiply",
+      "blendOpacity": 0.88,
+      "scale": 0.42,
+      "xOffset": 0,
+      "yRatio": 0.25,
+      "enabled": true
+    },
+    {
+      "id": "mk-bay",
+      "name": "Comfort Colors 1717 · Bay",
+      "garmentColor": "Bay",
+      "garmentHex": "#9EB3AD",
+      "isDarkGarment": false,
+      "imageUrl": "/api/files/mockups/mk-bay.jpg",
+      "blendMode": "multiply",
+      "blendOpacity": 0.88,
+      "scale": 0.42,
+      "xOffset": 0,
+      "yRatio": 0.25,
+      "enabled": true
+    },
+    {
+      "id": "mk-black",
+      "name": "Comfort Colors 1717 · Black",
+      "garmentColor": "Black",
+      "garmentHex": "#202022",
+      "isDarkGarment": true,
+      "imageUrl": "/api/files/mockups/mk-black.jpg",
+      "blendMode": "screen",
+      "blendOpacity": 0.88,
+      "scale": 0.42,
+      "xOffset": 0,
+      "yRatio": 0.25,
+      "enabled": true
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job-mx4w3llq",
+      "category": "publish",
+      "templateName": "Comfort Colors 1717 · 6 Colors",
+      "mode": "sandbox",
+      "status": "completed",
+      "totalItems": 10,
+      "completedItems": 10,
+      "failedItems": 0,
+      "createdAt": "2026-12-01T16:06:48.277Z",
+      "finishedAt": "2026-12-01T16:06:48.277Z",
+      "items": [
+        {
+          "designId": "ds-mx3dw3na-v1rr",
+          "designTitle": "Untitled Project   AI Image Board (5) T-shirt",
+          "status": "done",
+          "printifyProductId": "pfy_na-v1rr",
+          "shopifyProductId": "gid://shopify/Product/8100071873314",
+          "mockupsGenerated": 1,
+          "message": "1 dual-track mockups · Lead: Black · Theme \"Default product page\" · Live."
+        },
+        {
+          "designId": "ds-mx3dvqkf-jn6z",
+          "designTitle": "Gemini Generated Image I9njgvi9njgvi9nj T-shirt",
+          "status": "done",
+          "printifyProductId": "pfy_kf-jn6z",
+          "shopifyProductId": "gid://shopify/Product/8100069793592",
+          "mockupsGenerated": 1,
+          "message": "1 dual-track mockups · Lead: Black · Theme \"Default product page\" · Live."
+        },
+        {
+          "designId": "ds-mx3dpo57-e1u5",
+          "designTitle": "Untitled Project   AI Image Board (7) T-shirt",
+          "status": "done",
+          "printifyProductId": "pfy_57-e1u5",
+          "shopifyProductId": "gid://shopify/Product/8100080775342",
+          "mockupsGenerated": 1,
+          "message": "1 dual-track mockups · Lead: Black · Theme \"Default product page\" · Live."
+        },
+        {
+          "designId": "ds-mx3dpomk-97ak",
+          "designTitle": "Untitled Project   AI Image Board (6) T-shirt",
+          "status": "done",
+          "printifyProductId": "pfy_mk-97ak",
+          "shopifyProductId": "gid://shopify/Product/8100038770504",
+          "mockupsGenerated": 1,
+          "message": "1 dual-track mockups · Lead: Black · Theme \"Default product page\" · Live."
+        },
+        {
+          "designId": "ds-mx3dpoy3-srpt",
+          "designTitle": "Gemini Generated Image Iavd7tiavd7tiavd T-shirt",
+          "status": "done",
+          "printifyProductId": "pfy_y3-srpt",
+          "shopifyProductId": "gid://shopify/Product/8100003325403",
+          "mockupsGenerated": 1,
+          "message": "1 dual-track mockups · Lead: Black · Theme \"Default product page\" · Live."
+        },
+        {
+          "designId": "ds-mx3dpp47-pos3",
+          "designTitle": "Gemini Generated Image Nk7wwdnk7wwdnk7w T-shirt",
+          "status": "done",
+          "printifyProductId": "pfy_47-pos3",
+          "shopifyProductId": "gid://shopify/Product/8100086446367",
+          "mockupsGenerated": 1,
+          "message": "1 dual-track mockups · Lead: Black · Theme \"Default product page\" · Live."
+        },
+        {
+          "designId": "ds-mx3dppbr-oepi",
+          "designTitle": "Untitled Project   AI Image Board (5) T-shirt",
+          "status": "done",
+          "printifyProductId": "pfy_br-oepi",
+          "shopifyProductId": "gid://shopify/Product/8100092025646",
+          "mockupsGenerated": 1,
+          "message": "1 dual-track mockups · Lead: Black · Theme \"Default product page\" · Live."
+        },
+        {
+          "designId": "ds-mx3dp29h-bq50",
+          "designTitle": "复古四行瑜伽狗狗字样 T-shirt",
+          "status": "done",
+          "printifyProductId": "pfy_9h-bq50",
+          "shopifyProductId": "gid://shopify/Product/8100068930654",
+          "mockupsGenerated": 1,
+          "message": "1 dual-track mockups · Lead: Black · Theme \"Default product page\" · Live."
+        },
+        {
+          "designId": "ds-mx3dp2cw-8unt",
+          "designTitle": "未命名的设计 (4) T-shirt",
+          "status": "done",
+          "printifyProductId": "pfy_cw-8unt",
+          "shopifyProductId": "gid://shopify/Product/8100025117058",
+          "mockupsGenerated": 2,
+          "message": "2 dual-track mockups · Lead: Ivory · Theme \"Default product page\" · Live."
+        },
+        {
+          "designId": "ds-mx3dp2f7-t7t7",
+          "designTitle": "普拉提后更温柔字样 T-shirt",
+          "status": "done",
+          "printifyProductId": "pfy_f7-t7t7",
+          "shopifyProductId": "gid://shopify/Product/8100082645524",
+          "mockupsGenerated": 2,
+          "message": "2 dual-track mockups · Lead: Ivory · Theme \"Default product page\" · Live."
+        }
+      ],
+      "logs": [
+        {
+          "ts": "00:06:47",
+          "level": "info",
+          "text": "Started batch job-mx4w3llq (10 designs × 3 studio mockups) in SANDBOX mode."
+        },
+        {
+          "ts": "00:06:47",
+          "level": "info",
+          "text": "Brand Defaults: Comfort Colors 1717 (Blueprint #706) · Mode: full-auto · Max Print: 38.05cm"
+        },
+        {
+          "ts": "00:06:47",
+          "level": "success",
+          "text": "[MB-NEW-798] 1 mockups -> Printify (pfy_na-v1rr) -> Shopify (full-auto) + Swatch Metaobjects."
+        },
+        {
+          "ts": "00:06:47",
+          "level": "success",
+          "text": "[MB-NEW-846] 1 mockups -> Printify (pfy_kf-jn6z) -> Shopify (full-auto) + Swatch Metaobjects."
+        },
+        {
+          "ts": "00:06:47",
+          "level": "success",
+          "text": "[MB-NEW-339] 1 mockups -> Printify (pfy_57-e1u5) -> Shopify (full-auto) + Swatch Metaobjects."
+        },
+        {
+          "ts": "00:06:47",
+          "level": "success",
+          "text": "[MB-NEW-553] 1 mockups -> Printify (pfy_mk-97ak) -> Shopify (full-auto) + Swatch Metaobjects."
+        },
+        {
+          "ts": "00:06:47",
+          "level": "success",
+          "text": "[MB-NEW-823] 1 mockups -> Printify (pfy_y3-srpt) -> Shopify (full-auto) + Swatch Metaobjects."
+        },
+        {
+          "ts": "00:06:48",
+          "level": "success",
+          "text": "[MB-NEW-662] 1 mockups -> Printify (pfy_47-pos3) -> Shopify (full-auto) + Swatch Metaobjects."
+        },
+        {
+          "ts": "00:06:48",
+          "level": "success",
+          "text": "[MB-NEW-582] 1 mockups -> Printify (pfy_br-oepi) -> Shopify (full-auto) + Swatch Metaobjects."
+        },
+        {
+          "ts": "00:06:48",
+          "level": "success",
+          "text": "[MB-NEW-628] 1 mockups -> Printify (pfy_9h-bq50) -> Shopify (full-auto) + Swatch Metaobjects."
+        },
+        {
+          "ts": "00:06:48",
+          "level": "success",
+          "text": "[MB-NEW-875] 2 mockups -> Printify (pfy_cw-8unt) -> Shopify (full-auto) + Swatch Metaobjects."
+        },
+        {
+          "ts": "00:06:48",
+          "level": "success",
+          "text": "[MB-NEW-304] 2 mockups -> Printify (pfy_f7-t7t7) -> Shopify (full-auto) + Swatch Metaobjects."
+        }
+      ]
+    },
+    {
+      "id": "job-imp-mx3dw45s",
+      "category": "import",
+      "templateName": "Comfort Colors 1717 · Auto-Import",
+      "mode": "live",
+      "status": "completed",
+      "totalItems": 1,
+      "completedItems": 1,
+      "failedItems": 0,
+      "createdAt": "2026-11-30T14:49:19.120Z",
+      "finishedAt": "2026-11-30T14:49:19.120Z",
+      "items": [
+        {
+          "designId": "ds-mx3dw3na-v1rr",
+          "designTitle": "Untitled Project   AI Image Board (5)",
+          "status": "done",
+          "mockupsGenerated": 2,
+          "message": "Auto-bg removed · Applied to 2 mapped mockup(s)"
+        }
+      ],
+      "logs": [
+        {
+          "ts": "22:49:19",
+          "level": "success",
+          "text": "Imported 1 design(s), auto-removed backgrounds & applied to studio mockups."
+        }
+      ]
+    },
+    {
+      "id": "job-imp-mx3dvqu9",
+      "category": "import",
+      "templateName": "Comfort Colors 1717 · Auto-Import",
+      "mode": "live",
+      "status": "completed",
+      "totalItems": 1,
+      "completedItems": 1,
+      "failedItems": 0,
+      "createdAt": "2026-11-30T14:49:01.857Z",
+      "finishedAt": "2026-11-30T14:49:01.857Z",
+      "items": [
+        {
+          "designId": "ds-mx3dvqkf-jn6z",
+          "designTitle": "Gemini Generated Image I9njgvi9njgvi9nj",
+          "status": "done",
+          "mockupsGenerated": 1,
+          "message": "Auto-bg removed · Applied to 1 mapped mockup(s)"
+        }
+      ],
+      "logs": [
+        {
+          "ts": "22:49:01",
+          "level": "success",
+          "text": "Imported 1 design(s), auto-removed backgrounds & applied to studio mockups."
+        }
+      ]
+    },
+    {
+      "id": "job-imp-mx3dppsn",
+      "category": "import",
+      "templateName": "Comfort Colors 1717 · Auto-Import (Single-Track)",
+      "mode": "live",
+      "status": "completed",
+      "totalItems": 5,
+      "completedItems": 5,
+      "failedItems": 0,
+      "createdAt": "2026-11-30T14:44:20.567Z",
+      "finishedAt": "2026-11-30T14:44:20.567Z",
+      "items": [
+        {
+          "designId": "ds-mx3dpo57-e1u5",
+          "designTitle": "Untitled Project   AI Image Board (7)",
+          "status": "done",
+          "mockupsGenerated": 2,
+          "message": "Kept 2/6 colors · Created Live product"
+        },
+        {
+          "designId": "ds-mx3dpomk-97ak",
+          "designTitle": "Untitled Project   AI Image Board (6)",
+          "status": "done",
+          "mockupsGenerated": 2,
+          "message": "Kept 2/6 colors · Created Live product"
+        },
+        {
+          "designId": "ds-mx3dpoy3-srpt",
+          "designTitle": "Gemini Generated Image Iavd7tiavd7tiavd",
+          "status": "done",
+          "mockupsGenerated": 2,
+          "message": "Kept 2/6 colors · Created Live product"
+        },
+        {
+          "designId": "ds-mx3dpp47-pos3",
+          "designTitle": "Gemini Generated Image Nk7wwdnk7wwdnk7w",
+          "status": "done",
+          "mockupsGenerated": 2,
+          "message": "Kept 2/6 colors · Created Live product"
+        },
+        {
+          "designId": "ds-mx3dppbr-oepi",
+          "designTitle": "Untitled Project   AI Image Board (5)",
+          "status": "done",
+          "mockupsGenerated": 2,
+          "message": "Kept 2/6 colors · Created Live product"
+        }
+      ],
+      "logs": [
+        {
+          "ts": "22:44:20",
+          "level": "success",
+          "text": "Imported 5 design(s), ran contrast audit & created catalog entries."
+        }
+      ]
+    },
+    {
+      "id": "job-imp-mx3dp2hy",
+      "category": "import",
+      "templateName": "Comfort Colors 1717 · Auto-Import (Single-Track)",
+      "mode": "live",
+      "status": "completed",
+      "totalItems": 3,
+      "completedItems": 3,
+      "failedItems": 0,
+      "createdAt": "2026-11-30T14:43:50.374Z",
+      "finishedAt": "2026-11-30T14:43:50.374Z",
+      "items": [
+        {
+          "designId": "ds-mx3dp29h-bq50",
+          "designTitle": "复古四行瑜伽狗狗字样",
+          "status": "done",
+          "mockupsGenerated": 2,
+          "message": "Kept 2/6 colors · Created Live product"
+        },
+        {
+          "designId": "ds-mx3dp2cw-8unt",
+          "designTitle": "未命名的设计 (4)",
+          "status": "done",
+          "mockupsGenerated": 2,
+          "message": "Kept 2/6 colors · Created Live product"
+        },
+        {
+          "designId": "ds-mx3dp2f7-t7t7",
+          "designTitle": "普拉提后更温柔字样",
+          "status": "done",
+          "mockupsGenerated": 2,
+          "message": "Kept 2/6 colors · Created Live product"
+        }
+      ],
+      "logs": [
+        {
+          "ts": "22:43:50",
+          "level": "success",
+          "text": "Imported 3 design(s), ran contrast audit & created catalog entries."
+        }
+      ]
+    },
+    {
+      "id": "job-imp-mx3donc7",
+      "category": "import",
+      "templateName": "Comfort Colors 1717 · Auto-Import (Single-Track)",
+      "mode": "live",
+      "status": "completed",
+      "totalItems": 1,
+      "completedItems": 1,
+      "failedItems": 0,
+      "createdAt": "2026-11-30T14:43:30.727Z",
+      "finishedAt": "2026-11-30T14:43:30.727Z",
+      "items": [
+        {
+          "designId": "ds-mx3don6a-jjqn",
+          "designTitle": "水晶主题象牙白T恤平铺",
+          "status": "done",
+          "mockupsGenerated": 2,
+          "message": "Kept 2/6 colors · Created Live product"
+        }
+      ],
+      "logs": [
+        {
+          "ts": "22:43:30",
+          "level": "success",
+          "text": "Imported 1 design(s), ran contrast audit & created catalog entries."
+        }
+      ]
+    },
+    {
+      "id": "job-seed-001",
+      "category": "publish",
+      "templateName": "Comfort Colors 1717 · SwiftPOD",
+      "mode": "sandbox",
+      "status": "completed",
+      "totalItems": 2,
+      "completedItems": 2,
+      "failedItems": 0,
+      "createdAt": "2026-11-30T12:22:35.257Z",
+      "finishedAt": "2026-11-30T12:22:38.357Z",
+      "items": [
+        {
+          "designId": "ds-001",
+          "designTitle": "Exhale Longer T-shirt",
+          "status": "done",
+          "printifyProductId": "pfy_706001",
+          "shopifyProductId": "gid://shopify/Product/8100234001",
+          "mockupsGenerated": 3,
+          "message": "Applied to 3 mapped mockup photos · Lead: Ivory"
+        },
+        {
+          "designId": "ds-002",
+          "designTitle": "Mycelium Field Notes T-shirt",
+          "status": "done",
+          "printifyProductId": "pfy_706002",
+          "shopifyProductId": "gid://shopify/Product/8100234002",
+          "mockupsGenerated": 3,
+          "message": "Applied to 3 mapped mockup photos · Lead: Bay"
+        }
+      ],
+      "logs": [
+        {
+          "ts": "21:40:01",
+          "level": "info",
+          "text": "Aligned Printify Provider: SwiftPOD (ID #39)"
+        },
+        {
+          "ts": "21:40:04",
+          "level": "success",
+          "text": "Applied designs to your Ivory, Bay, and Black studio mockup photos."
+        }
+      ]
+    }
+  ]
+}

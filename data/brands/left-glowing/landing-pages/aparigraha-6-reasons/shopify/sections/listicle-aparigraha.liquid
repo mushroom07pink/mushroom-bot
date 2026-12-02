@@ -1,0 +1,66 @@
+{% comment %}
+  Left Glowing — 6-Reason Listicle Landing Page Section (Editable in Shopify Theme Editor)
+  Install: copy to sections/listicle-aparigraha.liquid and bind via templates/page.listicle-aparigraha.json
+{% endcomment %}
+<section class="lg-listicle" style="background:#F8F5EF;color:#35241E;padding:48px 20px;font-family:'DM Sans',sans-serif;">
+  <div style="max-width:960px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:40px;">
+      <p style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7B69;margin-bottom:14px;">{{ section.settings.eyebrow }}</p>
+      <h1 style="font-family:'Fraunces',Georgia,serif;font-size:clamp(30px,5vw,48px);line-height:1.14;font-weight:500;margin:0 auto 16px;max-width:800px;">{{ section.settings.headline }}</h1>
+      <p style="font-size:17px;color:#5D534D;max-width:620px;margin:0 auto 24px;">{{ section.settings.subheadline }}</p>
+      <a href="{{ section.settings.cta_url }}" style="display:inline-block;background:#35241E;color:#F8F5EF;text-decoration:none;padding:15px 32px;border-radius:999px;font-weight:500;font-size:15px;">{{ section.settings.cta_label }}</a>
+    </div>
+
+    {% for block in section.blocks %}
+      <div {{ block.shopify_attributes }} style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:center;background:#FFFFFF;border:1px solid #E7DFD3;border-radius:20px;padding:28px;margin-bottom:28px;">
+        <div>
+          <p style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7B69;margin-bottom:8px;">Reason 0{{ forloop.index }} · {{ block.settings.tag }}</p>
+          <h2 style="font-family:'Fraunces',Georgia,serif;font-size:26px;line-height:1.22;font-weight:500;margin-bottom:12px;">{{ block.settings.title }}</h2>
+          <div style="font-size:15px;color:#5D534D;line-height:1.65;">{{ block.settings.body }}</div>
+        </div>
+        {% if block.settings.image != blank %}
+          <div style="border-radius:14px;overflow:hidden;border:1px solid #E7DFD3;">
+            {{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', style: 'width:100%;height:auto;display:block;' }}
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <div style="background:#35241E;color:#F8F5EF;border-radius:22px;padding:42px 28px;text-align:center;margin-top:36px;">
+      <p style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#D7CBBF;margin-bottom:10px;">After the Practice, the Glow Stays</p>
+      <h2 style="font-family:'Fraunces',Georgia,serif;font-size:32px;font-weight:500;margin-bottom:12px;">{{ section.settings.closer_headline }}</h2>
+      <p style="color:#E7DFD3;max-width:560px;margin:0 auto 24px;">{{ section.settings.closer_body }}</p>
+      <a href="{{ section.settings.cta_url }}" style="display:inline-block;background:#F8F5EF;color:#35241E;text-decoration:none;padding:15px 34px;border-radius:999px;font-weight:600;font-size:15px;">{{ section.settings.cta_label }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LG 6-Reason Listicle",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Comfort Colors 1717 · 6.1 oz Heavyweight Cotton" },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "6 Reasons Mindful Practitioners Are Switching to the Aparigraha Tee" },
+    { "type": "textarea", "id": "subheadline", "label": "Subheadline", "default": "Heavyweight garment-dyed cotton with quiet classical yoga philosophy—made for everything after class." },
+    { "type": "text", "id": "cta_label", "label": "CTA Label", "default": "Shop APARIGRAHA in Pepper · $35.95" },
+    { "type": "url", "id": "cta_url", "label": "CTA URL" },
+    { "type": "text", "id": "closer_headline", "label": "Closer Headline", "default": "Wear What You Actually Practice" },
+    { "type": "textarea", "id": "closer_body", "label": "Closer Body", "default": "Printed on genuine 6.1 oz Comfort Colors 1717 in Pepper (#5F605B) and eight additional earthy shades." }
+  ],
+  "blocks": [
+    {
+      "type": "reason",
+      "name": "Listicle Reason",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Short Tag", "default": "Zero Clichés" },
+        { "type": "text", "id": "title", "label": "Reason Headline", "default": "Understated Classical Philosophy" },
+        { "type": "richtext", "id": "body", "label": "Reason Body", "default": "<p>Replace loud wellness slogans with quiet museum-grade botanical etching.</p>" },
+        { "type": "image_picker", "id": "image", "label": "Reason Image" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Left Glowing 6-Reason Listicle" }
+  ]
+}
+{% endschema %}

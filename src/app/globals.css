@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+:root {
+  --mb-ink: #171923;
+  --mb-muted: #5f6678;
+  --mb-accent: #5b5ce6;
+  --mb-accent-2: #8b5cf6;
+  color-scheme: light;
+}
+
+body {
+  color: var(--mb-ink);
+  accent-color: var(--mb-accent);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #f3f5fc;
+  background-image:
+    radial-gradient(at 8% 6%, rgba(129, 140, 248, 0.22) 0px, transparent 42%),
+    radial-gradient(at 88% 10%, rgba(192, 132, 252, 0.2) 0px, transparent 40%),
+    radial-gradient(at 52% 94%, rgba(147, 197, 253, 0.18) 0px, transparent 48%);
+  background-attachment: fixed;
+}
+
+/* Apple Glass Bento Surface */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 10px 30px -10px rgba(79, 70, 229, 0.08),
+    0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 8px 24px -8px rgba(79, 70, 229, 0.07),
+    0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #5b5ce6 0%, #7c5dfa 55%, #9353f5 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(91, 92, 230, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-gradient:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -6px rgba(91, 92, 230, 0.65);
+}
+
+/* Native Modal Dialog best practices */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(24px);
+  color: var(--mb-ink);
+  box-shadow: 0 28px 70px -16px rgba(30, 27, 75, 0.25);
+  max-width: min(960px, 94vw);
+  max-height: 88vh;
+}
+
+dialog::backdrop {
+  background: rgba(23, 25, 35, 0.34);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@supports not (accent-color: #5b5ce6) {
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: #dbe0f2;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--mb-accent);
+    margin-top: -5px;
+    cursor: pointer;
+  }
+}
+
+/* Responsive Data Table with container queries & sticky headers */
+.mb-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(520px, 68vh);
+  container-type: inline-size;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 24px -8px rgba(79, 70, 229, 0.07);
+}
+
+.mb-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.mb-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: rgba(245, 247, 254, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+.mb-table th,
+.mb-table td {
+  padding: 0.85rem 1.1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.65);
+}
+
+.mb-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: rgba(255, 255, 255, 0.94);
+  font-weight: 500;
+  z-index: 1;
+}
+
+@container (width < 640px) {
+  .mb-table,
+  .mb-table thead,
+  .mb-table tbody,
+  .mb-table tr,
+  .mb-table th,
+  .mb-table td {
+    display: block;
+  }
+  .mb-table thead {
+    display: none;
+  }
+  .mb-table tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+  .mb-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    background: #f5f7fe;
+  }
+  .mb-table td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--mb-muted);
+    margin-right: 0.35rem;
+  }
+}

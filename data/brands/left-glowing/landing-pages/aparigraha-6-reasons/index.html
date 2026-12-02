@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6 Reasons Quiet-Luxury Practitioners Are Switching to Left Glowing | APARIGRAHA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F5EF;
+      --surface: #FFFFFF;
+      --ink: #35241E;
+      --muted: #5D534D;
+      --cocoa: #4B362B;
+      --pepper: #5F605B;
+      --sage: #6B7B69;
+      --border: #E7DFD3;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    /* Editorial Advertorial / Listicle Header — Strictly NO Nav Bar */
+    .eyebrow-bar {
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: #F3EEE5;
+    }
+    .hero {
+      padding: 48px 0 40px;
+      text-align: center;
+    }
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #EFE9DF;
+      color: var(--cocoa);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      font-weight: 500;
+      color: var(--ink);
+      max-width: 820px;
+      margin: 0 auto 18px;
+      letter-spacing: -0.015em;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--ink);
+      color: #F8F5EF;
+      text-decoration: none;
+      padding: 16px 34px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      transition: opacity 0.2s ease;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .micro-trust {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero-media {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero-media img { width: 100%; display: block; object-fit: cover; }
+
+    /* 6 Reasons Listicle */
+    .reasons { padding: 24px 0 48px; display: flex; flex-direction: column; gap: 36px; }
+    .reason-card {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+    }
+    .reason-num {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 10px;
+    }
+    .reason-card h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(22px, 2.6vw, 29px);
+      line-height: 1.2;
+      font-weight: 500;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+    .reason-card p {
+      font-size: 15.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .voc-quote {
+      margin-top: 14px;
+      padding-left: 14px;
+      border-left: 2px solid var(--sage);
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--cocoa);
+    }
+    .reason-img {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 1 / 1;
+    }
+    .reason-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Comparison Strip */
+    .compare {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 32px;
+      margin-bottom: 40px;
+    }
+    .compare h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td { padding: 14px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-weight: 600; color: var(--ink); }
+    td.lg { color: var(--ink); font-weight: 500; }
+    td.other { color: var(--muted); }
+
+    /* Closing Offer Block — Strictly NO Cluttered Footer */
+    .closer {
+      background: #35241E;
+      color: #F8F5EF;
+      border-radius: 24px;
+      padding: 48px 32px;
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .closer .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #D7CBBF;
+      margin-bottom: 12px;
+    }
+    .closer h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .closer p {
+      max-width: 580px;
+      margin: 0 auto 28px;
+      color: #E7DFD3;
+      font-size: 16px;
+    }
+    .btn-light {
+      display: inline-block;
+      background: #F8F5EF;
+      color: #35241E;
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .closer-specs {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #C9BCAF;
+    }
+
+    @media (max-width: 760px) {
+      .reason-card { grid-template-columns: 1fr; padding: 22px; gap: 20px; }
+      .compare { padding: 24px 18px; }
+      .closer { padding: 36px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="eyebrow-bar">Editorial Feature · Mindful Apparel &amp; Daily Practice</div>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="rating-pill">★ ★ ★ ★ ★ &nbsp; Comfort Colors 1717 · 6.1 oz Heavyweight Cotton</div>
+      <h1>6 Reasons Long-Time Yoga &amp; Meditation Practitioners Are Switching to the <em>Aparigraha</em> Tee</h1>
+      <p class="hero-sub">Most yoga shirts shout clichés on thin, disposable cotton. Here is why quiet-luxury practitioners are trading loud wellness merch for a broken-in heavyweight tee made for everything after class.</p>
+      <div class="hero-cta-row">
+        <a class="btn-primary" href="https://www.leftglowing.com/collections/all">Explore APARIGRAHA in Pepper · $35.95</a>
+        <span class="micro-trust">100% ring-spun US cotton · Printed to order · Free size exchanges</span>
+      </div>
+      <div class="hero-media">
+        <img src="./assets/reason-1-sherpa.jpg" alt="APARIGRAHA heavyweight Comfort Colors 1717 tee in Pepper laid flat on cream sherpa with cotton yoga strap and sandalwood mala beads" />
+      </div>
+    </section>
+
+    <!-- 6 REASONS (Consistent Text-Left, Image-Right Rhythm) -->
+    <section class="reasons">
+      <article class="reason-card">
+        <div>
+          <div class="reason-num">Reason 01 · Zero Clichés</div>
+          <h2>Understated Classical Philosophy Instead of Loud Wellness Slogans</h2>
+          <p>Ninety-five percent of yoga tees online feel like they were designed for someone who has never actually sat in silence. Loud neon fonts, cartoon animals, and tired clichés miss the point of the practice entirely.</p>
+          <p><em>Aparigraha</em>—the fifth Yama in Patanjali's Yoga Sutras—means non-grasping. Paired with a 19th-century botanical etching of open hands releasing three ginkgo leaves, it speaks quietly to people who actually know.</p>
+          <p class="voc-quote">"Trying is the opposite of letting go. To let go is to relinquish trying."</p>
+        </div>
+        <div class="reason-img">
+          <img src="./assets/reason-1-sherpa.jpg" alt="APARIGRAHA Pepper tee flatlay on cream sherpa rug" />
+        </div>
+      </article>
+
+      <article class="reason-card">
+        <div>
+          <div class="reason-num">Reason 02 · Heavyweight 6.1 oz Cotton</div>
+          <h2>Broken-In, Lived-In Softness From the Very First Wear</h2>
+          <p>Thin, clingy jersey tees twist after two washes and end up at the bottom of your drawer. We print exclusively on genuine 6.1 oz Comfort Colors 1717—100% ring-spun US cotton that is garment-dyed for a soft, vintage drape.</p>
+          <p>The result feels substantial on your shoulders without feeling stiff—closer to a favorite heirloom sweatshirt than a typical graphic tee.</p>
+          <p class="voc-quote">"Cozy, grounded, lived-in feel right out of the package—never like a cheap promotional shirt."</p>
+        </div>
+        <div class="reason-img">
+          <img src="./assets/reason-2-travertine.jpg" alt="APARIGRAHA Pepper tee flatlay on cream travertine with palo santo and brass singing bowl" />
+        </div>
+      </article>
+
+      <article class="reason-card">
+        <div>
+          <div class="reason-num">Reason 03 · From Class to Coffee</div>
+          <h2>Designed for Everything After Savasana Ends</h2>
+          <p>The best yoga shirt is not made for sweating through a 90-degree flow. It is made for everything after—the slow walk home, the oat-milk coffee run, the afternoon with no plans.</p>
+          <p>Slip it on right before Savasana or right outside the studio door. The relaxed, slightly boxy cut drapes cleanly over leggings, linen trousers, or vintage denim.</p>
+        </div>
+        <div class="reason-img">
+          <img src="./assets/reason-3-canvas.jpg" alt="APARIGRAHA Pepper tee flatlay on organic canvas with cork block and brass meditation bell" />
+        </div>
+      </article>
+
+      <article class="reason-card">
+        <div>
+          <div class="reason-num">Reason 04 · Archival Ink &amp; Pigment-Dyed Pepper</div>
+          <h2>Vintage Charcoal Pepper (#5F605B) Paired With Soft Oat-Cream Ink</h2>
+          <p>Stark jet-black tees with glossy plastic prints feel harsh and streetwear-heavy. Pigment-dyed Pepper softens into a warm, stone-washed charcoal that flatters every skin tone and gets better with every wash.</p>
+          <p>Our warm oat-cream ink settles gently into the cotton weave so the fine ginkgo engraving reads crisp from across the room without ever feeling heavy or rubbery.</p>
+        </div>
+        <div class="reason-img">
+          <img src="./assets/reason-4-oak.jpg" alt="APARIGRAHA Pepper tee flatlay on pale oak studio floor with cork yoga mat and eucalyptus" />
+        </div>
+      </article>
+
+      <article class="reason-card">
+        <div>
+          <div class="reason-num">Reason 05 · A Wearable Somatic Cue</div>
+          <h2>A Quiet Physical Reminder to Unclench Your Jaw During a Busy Week</h2>
+          <p>It is easy to feel grounded on a Sunday morning mat. The real practice happens on Wednesday afternoon when your shoulders creep up toward your ears.</p>
+          <p>Catching a glimpse of open hands releasing ginkgo leaves in the mirror acts as an effortless cue: soften your shoulders, exhale longer than you inhale, and set down what you do not need to carry.</p>
+        </div>
+        <div class="reason-img">
+          <img src="./assets/reason-5-linen.jpg" alt="APARIGRAHA Pepper tee flatlay on oatmeal linen with stoneware cup and mala beads" />
+        </div>
+      </article>
+
+      <article class="reason-card">
+        <div>
+          <div class="reason-num">Reason 06 · Effortless Soulful Gifting</div>
+          <h2>The Thoughtful Gift Yoga Teachers and Mindful Friends Actually Wear</h2>
+          <p>Skip another generic mug, scented candle, or tight studio legging that is impossible to size. Because Comfort Colors 1717 has a forgiving relaxed unisex drape, sizing is effortless—true to size for a clean relaxed fit, or one size up for cozy post-practice lounging.</p>
+          <p class="voc-quote">"It looks high-end and intentional—the kind of gift that makes a friend ask where you found it."</p>
+        </div>
+        <div class="reason-img">
+          <img src="./assets/reason-6-jute.jpg" alt="APARIGRAHA Pepper tee flatlay on natural woven jute rug with yoga bolster and wooden mala" />
+        </div>
+      </article>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section class="compare">
+      <h2>How Left Glowing Compares</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Detail</th>
+            <th>Left Glowing · APARIGRAHA</th>
+            <th>Typical Etsy / Amazon Yoga Tee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fabric Weight</td>
+            <td class="lg">6.1 oz Heavyweight Comfort Colors 1717</td>
+            <td class="other">Thin 4.2 oz disposable jersey</td>
+          </tr>
+          <tr>
+            <td>Dye &amp; Feel</td>
+            <td class="lg">Pigment-dyed vintage Pepper (#5F605B), broken-in day one</td>
+            <td class="other">Flat synthetic dye, stiff collar</td>
+          </tr>
+          <tr>
+            <td>Artwork</td>
+            <td class="lg">Archival botanical etching · Classical Sanskrit depth</td>
+            <td class="other">Overused clipart &amp; loud cliché quotes</td>
+          </tr>
+          <tr>
+            <td>Everyday Wear</td>
+            <td class="lg">Quiet-luxury drape from studio to coffee shop</td>
+            <td class="other">Relegated to sleepwear after two washes</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CLOSER -->
+    <section class="closer">
+      <div class="eyebrow">After the Practice, the Glow Stays</div>
+      <h2>Wear What You Actually Practice</h2>
+      <p>Printed on genuine 6.1 oz garment-dyed Comfort Colors 1717 in Pepper (#5F605B) and eight additional earthy shades. Relaxed unisex fit in sizes S–3XL.</p>
+      <a class="btn-light" href="https://www.leftglowing.com/collections/all">Shop APARIGRAHA Tee · $35.95</a>
+      <div class="closer-specs">Printed in the USA · Relaxed Boutique Fit · Easy Exchanges</div>
+    </section>
+  </main>
+</body>
+</html>
