@@ -170,7 +170,7 @@ export function MockupMasterPanel({
   const [cpcSlots, setCpcSlots] = useState<CpcTestSlot[]>(DEFAULT_CPC_8_SLOTS);
   const [cpcDesignFile, setCpcDesignFile] = useState<File | null>(null);
   const [cpcDesignLabel, setCpcDesignLabel] = useState<string>("");
-  const [cpcBusySlot, setCpcBusySlot] = useState<number | null>(null);
+  const [cpcBusySlots, setCpcBusySlots] = useState<Record<number, number>>({});
   const [cpcRunningAll, setCpcRunningAll] = useState<boolean>(false);
   const [cpcShowBlankOnly, setCpcShowBlankOnly] = useState<Record<number, boolean>>({});
   const [squintTestMode, setSquintTestMode] = useState<boolean>(false);
@@ -203,14 +203,49 @@ export function MockupMasterPanel({
   );
   const [nicheProps, setNicheProps] = useState("");
 
-  const [generatingColor, setGeneratingColor] = useState<string | null>(null);
+  const [generatingColors, setGeneratingColors] = useState<Record<string, number>>({});
   const [uploadingColor, setUploadingColor] = useState<string | null>(null);
   const [syncingColors, setSyncingColors] = useState(false);
   const [tryingColor, setTryingColor] = useState<string | null>(null);
   const [tryOnPreviews, setTryOnPreviews] = useState<Record<string, string>>({});
 
-  const blankProg = useImageGenProgress(generatingColor, 65, isZh, "image");
-  const cpcProg = useImageGenProgress(cpcBusySlot, 65, isZh, "image");
+  // Independent live clock tick for ALL concurrently generating blank cards & CPC slots
+  const [nowTick, setNowTick] = useState<number>(() => Date.now());
+  const activeCpcCount = Object.keys(cpcBusySlots).length;
+  const activeBlankCount = Object.keys(generatingColors).length;
+  const hasAnyParallelGen = activeCpcCount > 0 || activeBlankCount > 0;
+
+  useEffect(() => {
+    if (!hasAnyParallelGen) return;
+    setNowTick(Date.now());
+    const id = setInterval(() => setNowTick(Date.now()), 300);
+    return () => clearInterval(id);
+  }, [hasAnyParallelGen]);
+
+  const calcProg = (startMs: number | undefined, expectedSec = 65) => {
+    if (!startMs) return { pct: 0, elapsedSec: 0, stage: "" };
+    const elapsed = Math.max(0, (nowTick - startMs) / 1000);
+    const tau = Math.max(12, expectedSec * 0.52);
+    const pct = Math.min(96, Math.max(4, Math.round(4 + 92 * (1 - Math.exp(-elapsed / tau)))));
+    const stage =
+      pct < 20
+        ? isZh
+          ? "连接 4K 出图引擎"
+          : "Connecting 4K engine"
+        : pct < 55
+        ? isZh
+          ? "渲染高清场景与材质"
+          : "Rendering 4K scene"
+        : pct < 82
+        ? isZh
+          ? "精修细节与色彩校准"
+          : "Refining & color locking"
+        : isZh
+        ? "高清封装导出中"
+        : "Finalizing output";
+    return { pct, elapsedSec: Math.floor(elapsed), stage };
+  };
+
   const uploadProg = useImageGenProgress(uploadingColor, 8, isZh, "upload");
   const tryProg = useImageGenProgress(tryingColor, 8, isZh, "upload");
 
@@ -365,7 +400,8 @@ export function MockupMasterPanel({
       onToast(isZh ? `「${col.name}」已锁定确认，如需重做请先点击解锁` : `${col.name} is locked`);
       return;
     }
-    setGeneratingColor(col.name);
+    if (generatingColors[col.name]) return;
+    setGeneratingColors((prev) => ({ ...prev, [col.name]: Date.now() }));
     try {
       const res = await fetch("/api/mockups/generate-blank", {
         method: "POST",
@@ -397,7 +433,11 @@ export function MockupMasterPanel({
         );
       }
     } finally {
-      setGeneratingColor(null);
+      setGeneratingColors((prev) => {
+        const next = { ...prev };
+        delete next[col.name];
+        return next;
+      });
     }
   };
 
@@ -568,7 +608,8 @@ export function MockupMasterPanel({
 
   const handleGenerateCpcSlot = async (slotObj: CpcTestSlot) => {
     if (!activeCpcColor) return;
-    setCpcBusySlot(slotObj.slot);
+    if (cpcBusySlots[slotObj.slot]) return;
+    setCpcBusySlots((prev) => ({ ...prev, [slotObj.slot]: Date.now() }));
     try {
       const res = await fetch("/api/mockups/generate-blank", {
         method: "POST",
@@ -624,7 +665,11 @@ export function MockupMasterPanel({
           : `FB CPC Scene #${slotObj.slot} generated!`
       );
     } finally {
-      setCpcBusySlot(null);
+      setCpcBusySlots((prev) => {
+        const next = { ...prev };
+        delete next[slotObj.slot];
+        return next;
+      });
     }
   };
 
@@ -633,9 +678,9 @@ export function MockupMasterPanel({
     setCpcDesignFile(file);
     setCpcDesignLabel(file.name);
     const readySlots = cpcSlots.slice(0, cpcCount).filter((s) => Boolean(s.blankUrl));
-    for (const s of readySlots) {
-      if (s.blankUrl) await compositeCpcSlot(s.slot, s.blankUrl, file);
-    }
+    await Promise.all(
+      readySlots.map((s) => (s.blankUrl ? compositeCpcSlot(s.slot, s.blankUrl, file) : Promise.resolve()))
+    );
     onToast(
       isZh
         ? `已锁定同一测试设计「${file.name}」${readySlots.length ? `并自动套入 ${readySlots.length} 张已生成的测款场景` : "，生成场景后将自动套图"}！`
@@ -647,10 +692,10 @@ export function MockupMasterPanel({
     setCpcRunningAll(true);
     try {
       const targets = cpcSlots.slice(0, cpcCount);
-      for (const s of targets) {
-        if (s.blankUrl) continue; // skip already-generated slots
-        await handleGenerateCpcSlot(s);
-      }
+      const missing = targets.filter((s) => !s.blankUrl);
+      // If all slots already exist, redo all of them in parallel; otherwise generate all missing ones in parallel!
+      const batch = missing.length > 0 ? missing : targets;
+      await Promise.all(batch.map((s) => handleGenerateCpcSlot(s)));
     } finally {
       setCpcRunningAll(false);
     }
@@ -953,51 +998,55 @@ export function MockupMasterPanel({
               <div className="md:col-span-3 space-y-1">
                 <button
                   type="button"
-                  disabled={cpcRunningAll || cpcBusySlot !== null}
+                  disabled={cpcRunningAll}
                   onClick={handleGenerateAllCpc}
                   className="w-full btn-gradient inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-2xl font-semibold cursor-pointer disabled:opacity-50"
                 >
-                  {cpcRunningAll ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                  {cpcRunningAll
+                  {cpcRunningAll || activeCpcCount > 0 ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Sparkles className="w-4 h-4" />
+                  )}
+                  {cpcRunningAll || activeCpcCount > 0
                     ? isZh
-                      ? `生成中 (${cpcSlots.slice(0, cpcCount).filter((s) => s.blankUrl).length}/${cpcCount}) · ${cpcProg.pct}%`
-                      : `Generating · ${cpcProg.pct}%`
+                      ? `并发生成中（${activeCpcCount} 张同时跑）`
+                      : `Running ${activeCpcCount} in parallel`
+                    : cpcSlots.slice(0, cpcCount).every((s) => s.blankUrl)
+                    ? isZh
+                      ? `一键并发重做全部 ${cpcCount} 套`
+                      : `Redo All ${cpcCount} in Parallel`
                     : isZh
-                    ? `一键生成全部 ${cpcCount} 套测款`
-                    : `Generate All ${cpcCount}`}
+                    ? `一键并发生成全部 ${cpcCount} 套`
+                    : `Generate All ${cpcCount} in Parallel`}
                 </button>
               </div>
             </div>
-            {(cpcRunningAll || cpcBusySlot !== null) && (
-              <ImageGenProgressBar
-                pct={
-                  cpcRunningAll
-                    ? Math.min(
-                        99,
-                        Math.round(
-                          ((cpcSlots.slice(0, cpcCount).filter((s) => s.blankUrl).length + cpcProg.pct / 100) /
-                            cpcCount) *
-                            100
-                        )
-                      )
-                    : cpcProg.pct
-                }
-                stage={
-                  cpcBusySlot !== null
-                    ? isZh
-                      ? `场景 #${cpcBusySlot} · ${cpcProg.stage}`
-                      : `Scene #${cpcBusySlot} · ${cpcProg.stage}`
-                    : cpcProg.stage
-                }
-                elapsedSec={cpcProg.elapsedSec}
-              />
-            )}
+            {activeCpcCount > 0 && (() => {
+              const activeEntries = Object.entries(cpcBusySlots);
+              const avgPct = Math.round(
+                activeEntries.reduce((acc, [, start]) => acc + calcProg(start).pct, 0) / activeEntries.length
+              );
+              const maxSec = Math.max(...activeEntries.map(([, start]) => calcProg(start).elapsedSec));
+              const slotTags = activeEntries.map(([k]) => `#${k}`).join("、");
+              return (
+                <ImageGenProgressBar
+                  pct={avgPct}
+                  stage={
+                    isZh
+                      ? `正在并发重做 ${activeCpcCount} 张（${slotTags}）· 各卡片独立进度`
+                      : `Running ${activeCpcCount} scenes (${slotTags}) in parallel`
+                  }
+                  elapsedSec={maxSec}
+                />
+              );
+            })()}
           </section>
 
           {/* 6 or 8 Scene CPC Grid */}
           <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {cpcSlots.slice(0, cpcCount).map((s) => {
-              const busy = cpcBusySlot === s.slot;
+              const busy = Boolean(cpcBusySlots[s.slot]);
+              const slotProg = calcProg(cpcBusySlots[s.slot]);
               const showBlank = Boolean(cpcShowBlankOnly[s.slot]);
               const displayImg = !showBlank && s.compositedDataUri ? s.compositedDataUri : s.blankUrl;
 
@@ -1006,9 +1055,9 @@ export function MockupMasterPanel({
                   <div className="relative aspect-square bg-[#f4f5fb] flex items-center justify-center overflow-hidden">
                     {busy && (
                       <ImageGenCardOverlay
-                        pct={cpcProg.pct}
-                        stage={cpcProg.stage}
-                        elapsedSec={cpcProg.elapsedSec}
+                        pct={slotProg.pct}
+                        stage={slotProg.stage}
+                        elapsedSec={slotProg.elapsedSec}
                       />
                     )}
                     {displayImg ? (
@@ -1060,7 +1109,7 @@ export function MockupMasterPanel({
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
-                        disabled={busy || cpcRunningAll}
+                        disabled={busy}
                         onClick={() => handleGenerateCpcSlot(s)}
                         className={`flex-1 inline-flex items-center justify-center gap-1 py-1.5 px-2 rounded-full font-semibold cursor-pointer disabled:opacity-50 ${
                           s.blankUrl
@@ -1069,7 +1118,7 @@ export function MockupMasterPanel({
                         }`}
                       >
                         {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : s.blankUrl ? <RotateCcw className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
-                        {busy ? `${cpcProg.pct}%` : s.blankUrl ? (isZh ? "重做" : "Redo") : isZh ? "生成" : "Gen"}
+                        {busy ? `${slotProg.pct}%` : s.blankUrl ? (isZh ? "重做" : "Redo") : isZh ? "生成" : "Gen"}
                       </button>
 
                       {displayImg && (
@@ -1405,7 +1454,8 @@ export function MockupMasterPanel({
           const tpl = state.mockupTemplates.find(
             (m) => m.garmentColor.toLowerCase() === col.name.toLowerCase()
           );
-          const isGen = generatingColor === col.name;
+          const isGen = Boolean(generatingColors[col.name]);
+          const cardProg = calcProg(generatingColors[col.name]);
           const isUp = uploadingColor === col.name;
           const isTrying = tryingColor === col.name;
           const isLocked = Boolean(lockedColors[col.name]);
@@ -1421,9 +1471,9 @@ export function MockupMasterPanel({
               <div className="relative aspect-square bg-[#f4f5fb] flex items-center justify-center overflow-hidden">
                 {(isGen || isUp || isTrying) && (
                   <ImageGenCardOverlay
-                    pct={isGen ? blankProg.pct : isUp ? uploadProg.pct : tryProg.pct}
-                    stage={isGen ? blankProg.stage : isUp ? uploadProg.stage : tryProg.stage}
-                    elapsedSec={isGen ? blankProg.elapsedSec : isUp ? uploadProg.elapsedSec : tryProg.elapsedSec}
+                    pct={isGen ? cardProg.pct : isUp ? uploadProg.pct : tryProg.pct}
+                    stage={isGen ? cardProg.stage : isUp ? uploadProg.stage : tryProg.stage}
+                    elapsedSec={isGen ? cardProg.elapsedSec : isUp ? uploadProg.elapsedSec : tryProg.elapsedSec}
                   />
                 )}
                 {tpl?.imageUrl ? (
@@ -1527,7 +1577,7 @@ export function MockupMasterPanel({
                     <Sparkles className="w-3.5 h-3.5" />
                   )}
                   {isGen
-                    ? `${isZh ? "生成中" : "Working"} ${blankProg.pct}%`
+                    ? `${isZh ? "生成中" : "Working"} ${cardProg.pct}%`
                     : tpl
                     ? isZh
                       ? "重做"
