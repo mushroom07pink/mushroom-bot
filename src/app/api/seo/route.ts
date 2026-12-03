@@ -1,6 +1,24 @@
 import { NextResponse } from "next/server";
+import { getValidShopifyToken, ShopifyClient } from "@/lib/shopify";
+import { getWorkspaceState } from "@/lib/store";
 
 const SEO_WRITER_BASE = process.env.SEO_WRITER_URL || "http://localhost:5000";
+
+function markdownToSimpleHtml(md: string): string {
+  return md
+    .replace(/\r\n/g, "\n")
+    .replace(/^####\s+(.+)$/gm, "<h4>$1</h4>")
+    .replace(/^###\s+(.+)$/gm, "<h3>$1</h3>")
+    .replace(/^##\s+(.+)$/gm, "<h2>$1</h2>")
+    .replace(/^#\s+(.+)$/gm, "<h1>$1</h1>")
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<figure><img src="$2" alt="$1" style="max-width:100%;height:auto;border-radius:12px;" /></figure>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+    .replace(/\n{2,}/g, "</p><p>")
+    .replace(/^/, "<p>")
+    .replace(/$/, "</p>");
+}
 
 const BANNED_AI_WORDS = [
   "delve", "tapestry", "game-changer", "realm", "testament", "unleash", "elevate your",
@@ -18,10 +36,34 @@ interface SeoJobRaw {
   metatitle?: string | null;
   metaDescription?: string | null;
   metadescription?: string | null;
+  slug?: string | null;
+  thumbnailUrl?: string | null;
   content?: string | null;
   inBlogImages?: string | null;
+  linkedinPost?: string | null;
+  youtubeScript?: string | null;
   shopifyUrl?: string | null;
   createdAt?: string;
+}
+
+interface ParsedBlogImage {
+  url: string;
+  alt_text?: string;
+  caption?: string;
+  placement?: string;
+}
+
+function parseBlogImages(raw?: string | null): ParsedBlogImage[] {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return parsed.filter((item): item is ParsedBlogImage => Boolean(item && typeof item.url === "string"));
+    }
+  } catch {
+    // ignore
+  }
+  return [];
 }
 
 function runSevenPointQaGate(job: SeoJobRaw) {
@@ -114,10 +156,26 @@ export async function GET() {
       ? ((jobsRes.data as { jobs: SeoJobRaw[] }).jobs)
       : [];
 
-    const jobs = rawJobs.slice(0, 30).map((j) => ({
-      ...j,
-      qa: (j.status === "completed" || j.action === "Done") ? runSevenPointQaGate(j) : null,
-    }));
+    const jobs = rawJobs.slice(0, 30).map((j) => {
+      const normalizedStatus =
+        j.status ||
+        (j.action === "Done"
+          ? "completed"
+          : j.action === "Error"
+          ? "failed"
+          : j.action && j.action !== "Pending"
+          ? "generating"
+          : "queued");
+      const parsedImages = parseBlogImages(j.inBlogImages);
+      return {
+        ...j,
+        status: normalizedStatus,
+        metaTitle: j.metaTitle || j.metatitle || null,
+        metaDescription: j.metaDescription || j.metadescription || null,
+        parsedImages,
+        qa: normalizedStatus === "completed" ? runSevenPointQaGate(j) : null,
+      };
+    });
 
     return NextResponse.json({
       online: true,
@@ -193,7 +251,42 @@ export async function POST(request: Request) {
     }
 
     if (action === "publish_shopify") {
-      // Strictly enforce Draft safety valve (published: false) per seo-agency-workflow Rule #7
+      // Prefer Mushroom Bot's OAuth-connected Shopify store directly (published: false Draft safety valve)
+      const ws = await getWorkspaceState();
+      const shopDomain = ws.connections.shopify.shopDomain || "";
+      const shopifyToken = await getValidShopifyToken(shopDomain);
+
+      if (shopifyToken && shopDomain) {
+        const jobsRes = await fetchSeoWriter("/api/jobs");
+        const rawJobs = Array.isArray(jobsRes.data)
+          ? (jobsRes.data as SeoJobRaw[])
+          : Array.isArray((jobsRes.data as { jobs?: SeoJobRaw[] })?.jobs)
+          ? ((jobsRes.data as { jobs: SeoJobRaw[] }).jobs)
+          : [];
+        const job = rawJobs.find((j) => j.id === body.jobId);
+        if (!job || !job.content) {
+          return NextResponse.json({ error: "找不到该 SEO 文章内容" }, { status: 404 });
+        }
+
+        const client = new ShopifyClient(shopDomain, shopifyToken);
+        const created = await client.createBlogArticleDraft({
+          title: job.topic || job.metaTitle || job.metatitle || "Untitled Article",
+          bodyHtml: markdownToSimpleHtml(job.content),
+          summary: job.metaDescription || job.metadescription || undefined,
+          handle: job.slug || undefined,
+          authorName: ws.connections.shopify.storeName || "Left Glowing Editorial",
+          imageUrl: job.thumbnailUrl || undefined,
+          imageAlt: job.metaTitle || job.metatitle || job.topic || undefined,
+        });
+        return NextResponse.json({
+          ok: true,
+          via: "mushroom-bot-oauth",
+          article: created,
+          message: `已通过 OAuth 推入 Shopify 博客「${created.blogTitle}」草稿箱`,
+        });
+      }
+
+      // Fallback to seo-writer's own Shopify endpoint
       const res = await fetchSeoWriter(`/api/jobs/${body.jobId}/publish/shopify`, {
         method: "POST",
         body: JSON.stringify({ published: false }),

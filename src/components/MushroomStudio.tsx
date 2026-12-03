@@ -4,13 +4,16 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
+  ClipboardCheck,
   Clock,
   CloudUpload,
+  Compass,
   CreditCard,
   Download,
   Eye,
   Globe,
   History,
+  Image as ImageIcon,
   Layers,
   Loader2,
   Megaphone,
@@ -19,6 +22,7 @@ import {
   Rocket,
   Search,
   Settings2,
+  Shirt,
   SlidersHorizontal,
   Sparkles,
   Star,
@@ -29,10 +33,16 @@ import {
 import { DICT, type Lang } from "@/lib/i18n";
 import { AutomationPanel } from "./AutomationPanel";
 import { BrandSettingsPanel } from "./BrandSettingsPanel";
+import { ImageGenProgressBar, useImageGenProgress } from "./ImageGenProgress";
+import { BrandStrategyPanel } from "./BrandStrategyPanel";
 import { MetaAdsPanel } from "./MetaAdsPanel";
+import { MockupMasterPanel } from "./MockupMasterPanel";
 import { MushroomLogo } from "./MushroomLogo";
 import { PlacementEditorModal } from "./PlacementEditorModal";
+import { PreLaunchChecklistPanel } from "./PreLaunchChecklistPanel";
 import { SeoStudioPanel } from "./SeoStudioPanel";
+import { SingleDesignGateStudio } from "./SingleDesignGateStudio";
+import { StorefrontAssetsPanel } from "./StorefrontAssetsPanel";
 import type {
   DesignAsset,
   PlanTier,
@@ -42,13 +52,24 @@ import type {
   WorkspaceState,
 } from "@/lib/types";
 
-type NavTab = "designs" | "products" | "automation" | "seo" | "meta-ads" | "settings" | "history";
+type NavTab =
+  | "strategy"
+  | "mockup-masters"
+  | "designs"
+  | "storefront"
+  | "seo"
+  | "meta-ads"
+  | "prelaunch"
+  | "products"
+  | "automation"
+  | "settings"
+  | "history";
 
 export function MushroomStudio() {
   const [lang, setLang] = useState<Lang>("zh");
   const [showGuide, setShowGuide] = useState(true);
   const [state, setState] = useState<WorkspaceState | null>(null);
-  const [activeTab, setActiveTab] = useState<NavTab>("designs");
+  const [activeTab, setActiveTab] = useState<NavTab>("strategy");
 
   // Designs state
   const [selectedDesignIds, setSelectedDesignIds] = useState<string[]>([]);
@@ -70,6 +91,10 @@ export function MushroomStudio() {
   const [contactSheetUrl, setContactSheetUrl] = useState<string>("");
   const [batchMockupCount, setBatchMockupCount] = useState<number>(0);
   const [isLaunching, setIsLaunching] = useState(false);
+
+  const launchProg = useImageGenProgress(isLaunching, 30, lang === "zh", "sync");
+  const uploadProg = useImageGenProgress(isUploading, 12, lang === "zh", "upload");
+  const batchProg = useImageGenProgress(isBatchCompositing, 18, lang === "zh", "upload");
 
   // Live API optional tokens
   const [livePrintifyToken, setLivePrintifyToken] = useState("");
@@ -121,6 +146,32 @@ export function MushroomStudio() {
   useEffect(() => {
     fetchWorkspace();
   }, [fetchWorkspace]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const oauthStatus = params.get("shopify_oauth");
+    if (!oauthStatus) return;
+
+    if (oauthStatus === "success") {
+      const shop = params.get("shop") || "Shopify";
+      showToast(
+        lang === "zh"
+          ? `Shopify OAuth 授权成功！已连通「${shop}」，POD 上架与 SEO 博客推草稿已全部解锁`
+          : `Shopify OAuth connected to ${shop}!`
+      );
+      fetchWorkspace();
+    } else if (oauthStatus === "error") {
+      const reason = params.get("reason") || "unknown";
+      showToast(
+        lang === "zh"
+          ? `Shopify 授权未完成（${reason}），请检查店铺域名或 Client ID/Secret`
+          : `Shopify OAuth failed (${reason})`
+      );
+      setActiveTab("settings");
+    }
+    window.history.replaceState({}, "", window.location.pathname);
+  }, [fetchWorkspace, lang]);
 
   useEffect(() => {
     const d = designDialogRef.current;
@@ -306,20 +357,33 @@ export function MushroomStudio() {
     productFilter === "all" ? true : p.status === productFilter
   );
 
-  const navItems: { id: NavTab; label: string; badge?: string; alert?: boolean; icon: React.ReactNode }[] = [
-    { id: "designs", label: t.nav.designs, badge: String(state.designs.length), icon: <Layers className="w-4 h-4" /> },
+  const navItems: { id: NavTab; step?: string; label: string; badge?: string; alert?: boolean; icon: React.ReactNode }[] = [
+    { id: "strategy", step: "1", label: lang === "zh" ? "市场调研与定位" : "1. Niche & Strategy", icon: <Compass className="w-4 h-4" /> },
+    {
+      id: "mockup-masters",
+      step: "2",
+      label: lang === "zh" ? "Mock-up 图生成" : "2. Mock-up Studio",
+      badge: `${state.mockupTemplates.length}/${bs.palette.length}`,
+      icon: <Shirt className="w-4 h-4" />,
+    },
+    { id: "designs", step: "3", label: lang === "zh" ? "单图精做与上架" : "3. Design & Audit", badge: String(state.designs.length), icon: <Layers className="w-4 h-4" /> },
+    { id: "storefront", step: "4", label: lang === "zh" ? "官网素材 (Hero)" : "4. Storefront Assets", icon: <ImageIcon className="w-4 h-4" /> },
+    { id: "seo", step: "5", label: lang === "zh" ? "SEO 增长中心" : "5. SEO Studio", badge: "SEO", icon: <Search className="w-4 h-4" /> },
+    { id: "meta-ads", step: "6", label: lang === "zh" ? "Meta 广告放量" : "6. Meta Ads", badge: "ADS", icon: <Megaphone className="w-4 h-4" /> },
+    { id: "prelaunch", step: "7", label: lang === "zh" ? "上线前全检" : "7. Launch Audit", badge: "CHECK", icon: <ClipboardCheck className="w-4 h-4" /> },
+  ];
+
+  const toolItems: { id: NavTab; label: string; badge?: string; alert?: boolean; icon: React.ReactNode }[] = [
     {
       id: "products",
       label: t.nav.products,
       badge: attentionCount ? String(attentionCount) : String(state.products.length),
       alert: attentionCount > 0,
-      icon: <Package className="w-4 h-4" />,
+      icon: <Package className="w-3.5 h-3.5" />,
     },
-    { id: "automation", label: t.nav.automation, badge: "AI", icon: <Wand2 className="w-4 h-4" /> },
-    { id: "seo", label: t.nav.seo, badge: "SEO", icon: <Search className="w-4 h-4" /> },
-    { id: "meta-ads", label: lang === "zh" ? "Meta 批量投流" : "Meta Bulk Ads", badge: "ADS", icon: <Megaphone className="w-4 h-4" /> },
-    { id: "settings", label: t.nav.settings, icon: <Settings2 className="w-4 h-4" /> },
-    { id: "history", label: t.nav.history, badge: state.plan.toUpperCase(), icon: <History className="w-4 h-4" /> },
+    { id: "automation", label: t.nav.automation, icon: <Wand2 className="w-3.5 h-3.5" /> },
+    { id: "settings", label: lang === "zh" ? "店铺与授权设置" : "Store & OAuth", icon: <Settings2 className="w-3.5 h-3.5" /> },
+    { id: "history", label: t.nav.history, icon: <History className="w-3.5 h-3.5" /> },
   ];
 
   return (
@@ -362,8 +426,11 @@ export function MushroomStudio() {
             </button>
           </div>
 
-          {/* Nav Pills */}
-          <nav className="space-y-1.5" aria-label="Main Navigation">
+          {/* Nav Pills: 7-Step Customer Journey */}
+          <div className="text-[10px] font-bold uppercase tracking-wider text-[#7b849b] px-2 mb-1.5">
+            {lang === "zh" ? "从 0 建品牌 · 7 步流程" : "7-Step Brand Launch"}
+          </div>
+          <nav className="space-y-1" aria-label="Main Navigation">
             {navItems.map((item) => {
               const active = activeTab === item.id;
               return (
@@ -371,19 +438,27 @@ export function MushroomStudio() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-[13px] transition-all cursor-pointer ${
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-2xl text-[13px] transition-all cursor-pointer ${
                     active
                       ? "bg-gradient-to-r from-[#5b5ce6] to-[#7c5dfa] text-white font-semibold shadow-[0_6px_18px_-4px_rgba(91,92,230,0.45)]"
                       : "text-[#4a5162] hover:bg-white/75 hover:text-[#171923]"
                   }`}
                 >
-                  <span className="flex items-center gap-2.5">
-                    <span className={active ? "text-white" : "text-[#7b849b]"}>{item.icon}</span>
-                    {item.label}
+                  <span className="flex items-center gap-2 min-w-0">
+                    {item.step && (
+                      <span
+                        className={`w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 ${
+                          active ? "bg-white/25 text-white" : "bg-indigo-50 text-[#5b5ce6]"
+                        }`}
+                      >
+                        {item.step}
+                      </span>
+                    )}
+                    <span className="truncate">{item.label}</span>
                   </span>
                   {item.badge && (
                     <span
-                      className={`text-[11px] font-mono px-2 py-0.5 rounded-full ${
+                      className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full shrink-0 ${
                         item.alert
                           ? active
                             ? "bg-white/25 text-white"
@@ -400,6 +475,40 @@ export function MushroomStudio() {
               );
             })}
           </nav>
+
+          {/* Compact Utilities */}
+          <div className="mt-3 pt-3 border-t border-indigo-100/70">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#7b849b] px-2 mb-1">
+              {lang === "zh" ? "店铺与系统工具" : "Store Tools"}
+            </div>
+            <div className="space-y-0.5">
+              {toolItems.map((item) => {
+                const active = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveTab(item.id)}
+                    className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
+                      active
+                        ? "bg-indigo-50 text-[#5b5ce6] font-semibold"
+                        : "text-[#5f6678] hover:bg-white/75 hover:text-[#171923]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      {item.icon}
+                      {item.label}
+                    </span>
+                    {item.badge && (
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-white text-[#5b5ce6] border border-indigo-100">
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Bottom Glass Quota Bento */}
@@ -439,14 +548,18 @@ export function MushroomStudio() {
       {/* Main Content Area */}
       <main className="flex-1 min-w-0 flex flex-col gap-4">
         {/* Top Frosted Glass Header Bar with 中文 / EN Toggle */}
-        <header className="glass-panel rounded-[22px] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-4 z-10">
+        <header className="bg-white/95 backdrop-blur-md border border-white/90 shadow-sm rounded-[22px] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-4 z-20">
           <div>
             <h1 className="text-lg font-bold tracking-tight text-[#171923]">
-              {activeTab === "designs" && t.header.designsTitle}
+              {activeTab === "strategy" && (lang === "zh" ? "Step 1 · 细分市场调研与品牌策略" : "Step 1 · Market Research & Brand Strategy")}
+              {activeTab === "mockup-masters" && (lang === "zh" ? "Step 2 · Mock-up 图生成（纯空白母版）" : "Step 2 · Blank Mock-up Generator")}
+              {activeTab === "designs" && (lang === "zh" ? "Step 3 · 单图精做、评分审核与上架" : "Step 3 · Single Design Studio & Rubric Gate")}
+              {activeTab === "storefront" && (lang === "zh" ? "Step 4 · 官网视觉素材工坊 (Hero 图)" : "Step 4 · Storefront Visual Assets")}
+              {activeTab === "seo" && (lang === "zh" ? "Step 5 · SEO 自然流量增长中心" : "Step 5 · SEO Growth Studio")}
+              {activeTab === "meta-ads" && (lang === "zh" ? "Step 6 · Meta 广告批量投流" : "Step 6 · Meta Ads Bulk Uploader")}
+              {activeTab === "prelaunch" && (lang === "zh" ? "Step 7 · 店铺上线前全项体检" : "Step 7 · Pre-Launch Readiness Audit")}
               {activeTab === "products" && t.header.productsTitle}
               {activeTab === "automation" && (lang === "zh" ? "品牌自动化工厂" : "Brand Automation Studio")}
-              {activeTab === "seo" && (lang === "zh" ? "SEO 增长中心" : "SEO Growth Studio")}
-              {activeTab === "meta-ads" && (lang === "zh" ? "Meta 广告批量上传器" : "Meta Ads Bulk Uploader")}
               {activeTab === "settings" && t.header.settingsTitle}
               {activeTab === "history" && t.header.historyTitle}
             </h1>
@@ -511,15 +624,45 @@ export function MushroomStudio() {
               className="btn-gradient inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold disabled:opacity-50 cursor-pointer"
             >
               {isLaunching ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Rocket className="w-3.5 h-3.5" />}
-              {t.header.syncNow} ({selectedDesignIds.length})
+              {isLaunching
+                ? `${lang === "zh" ? "同步上架中" : "Syncing"} ${launchProg.pct}%`
+                : `${t.header.syncNow} (${selectedDesignIds.length})`}
             </button>
           </div>
         </header>
+
+        {(isLaunching || isBatchCompositing) && (
+          <div className="glass-card rounded-[20px] px-5 py-3 border border-indigo-200">
+            <ImageGenProgressBar
+              pct={isLaunching ? launchProg.pct : batchProg.pct}
+              stage={
+                isLaunching
+                  ? lang === "zh"
+                    ? `一键同步上架 (${selectedDesignIds.length} 款) · ${launchProg.stage}`
+                    : `Syncing ${selectedDesignIds.length} products · ${launchProg.stage}`
+                  : lang === "zh"
+                  ? `批量合成导出中 · ${batchProg.stage}`
+                  : `Batch exporting · ${batchProg.stage}`
+              }
+              elapsedSec={isLaunching ? launchProg.elapsedSec : batchProg.elapsedSec}
+            />
+          </div>
+        )}
 
         <div className="space-y-5 pb-16">
           {/* ==================== TAB 1: DESIGNS ==================== */}
           {activeTab === "designs" && (
             <>
+              <SingleDesignGateStudio
+                lang={lang}
+                state={state}
+                onStateReplaced={(next, msg) => {
+                  setState(next);
+                  setSelectedDesignIds(next.designs.map((d) => d.id));
+                  showToast(msg);
+                }}
+                onToast={showToast}
+              />
               {/* 3-Step Friendly Chinese/English Bento Quick Start Guide */}
               {showGuide ? (
                 <section className="glass-card rounded-[24px] p-5 space-y-3.5">
@@ -606,14 +749,25 @@ export function MushroomStudio() {
                       <CloudUpload className="w-5 h-5 text-[#5b5ce6]" />
                     )}
                   </div>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <div className="text-sm font-semibold text-[#171923]">
-                      {isUploading ? t.designs.dropUploading : t.designs.dropTitle}
+                      {isUploading
+                        ? `${t.designs.dropUploading} · ${uploadProg.pct}%`
+                        : t.designs.dropTitle}
                     </div>
                     <div className="text-xs text-[#5f6678] mt-0.5">
                       {t.designs.dropHintPrefix} {state.mockupTemplates.length} {t.designs.dropHintMid}（
                       {state.mockupTemplates.map((m) => m.garmentColor).join(" / ")}）{t.designs.dropHintSuffix}
                     </div>
+                    {isUploading && (
+                      <div className="mt-2">
+                        <ImageGenProgressBar
+                          pct={uploadProg.pct}
+                          stage={uploadProg.stage}
+                          elapsedSec={uploadProg.elapsedSec}
+                        />
+                      </div>
+                    )}
                   </div>
                   <input
                     type="file"
@@ -948,6 +1102,50 @@ export function MushroomStudio() {
                 </table>
               </div>
             </div>
+          )}
+
+          {/* ==================== STEP 1: STRATEGY & RESEARCH ==================== */}
+          {activeTab === "strategy" && (
+            <BrandStrategyPanel
+              lang={lang}
+              state={state}
+              onToast={showToast}
+              onNextStep={() => setActiveTab("mockup-masters")}
+            />
+          )}
+
+          {/* ==================== STEP 2: BLANK MOCKUP MASTERS ==================== */}
+          {activeTab === "mockup-masters" && (
+            <MockupMasterPanel
+              lang={lang}
+              state={state}
+              onStateReplaced={(next, msg) => {
+                setState(next);
+                showToast(msg);
+              }}
+              onSaveWorkspace={handleSaveWorkspace}
+              onToast={showToast}
+              onNextStep={() => setActiveTab("designs")}
+            />
+          )}
+
+          {/* ==================== STEP 4: STOREFRONT HERO ASSETS ==================== */}
+          {activeTab === "storefront" && (
+            <StorefrontAssetsPanel
+              lang={lang}
+              state={state}
+              onToast={showToast}
+              onNextStep={() => setActiveTab("seo")}
+            />
+          )}
+
+          {/* ==================== STEP 7: PRE-LAUNCH AUDIT ==================== */}
+          {activeTab === "prelaunch" && (
+            <PreLaunchChecklistPanel
+              lang={lang}
+              onJumpTab={(tab) => setActiveTab(tab as NavTab)}
+              onToast={showToast}
+            />
           )}
 
           {/* ==================== TAB 3: BRAND AUTOMATION STUDIO ==================== */}

@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { DICT, type Lang } from "@/lib/i18n";
+import { ImageGenCardOverlay, useImageGenProgress } from "@/components/ImageGenProgress";
 import { getBlueprintSpec, getProviderSpec, PRINTIFY_CATALOG } from "@/lib/printify-catalog";
 import type { BrandSettings, PaletteColor, WorkspaceState } from "@/lib/types";
 
@@ -51,10 +52,34 @@ export function BrandSettingsPanel({
   const [openModal, setOpenModal] = useState<ModalKey>(null);
   const [colorQuery, setColorQuery] = useState("");
   const [uploadingColor, setUploadingColor] = useState<string | null>(null);
+  const slotUploadProg = useImageGenProgress(uploadingColor, 8, lang === "zh", "upload");
   const [draggingColor, setDraggingColor] = useState<string | null>(null);
   const [testResult, setTestResult] = useState<string>("");
   const [testingConn, setTestingConn] = useState(false);
+  const [oauthShopInput, setOauthShopInput] = useState(state.connections.shopify.shopDomain || "");
+  const [oauthClientId, setOauthClientId] = useState("");
+  const [oauthClientSecret, setOauthClientSecret] = useState("");
+  const [oauthInfo, setOauthInfo] = useState<{
+    configured: boolean;
+    clientIdMasked: string;
+    hasClientSecret: boolean;
+    callbackUrl: string;
+  } | null>(null);
+  const [savingOauth, setSavingOauth] = useState(false);
+  const [oauthMsg, setOauthMsg] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    setOauthShopInput(state.connections.shopify.shopDomain || "");
+  }, [state.connections.shopify.shopDomain]);
+
+  useEffect(() => {
+    if (openModal !== "connections") return;
+    fetch("/api/shopify/oauth/config")
+      .then((r) => r.json())
+      .then((d) => setOauthInfo(d))
+      .catch(() => {});
+  }, [openModal]);
 
   const activeBlueprint = getBlueprintSpec(bs.garmentBlankId);
   const activeProvider = getProviderSpec(activeBlueprint, bs.printifyProviderId);
@@ -598,7 +623,11 @@ export function BrandSettingsPanel({
                             }`}
                           >
                             {isUploading ? (
-                              <Loader2 className="w-5 h-5 animate-spin text-[#5b5ce6]" />
+                              <ImageGenCardOverlay
+                                pct={slotUploadProg.pct}
+                                stage={slotUploadProg.stage}
+                                elapsedSec={slotUploadProg.elapsedSec}
+                              />
                             ) : mapped?.imageUrl ? (
                               <>
                                 <img src={mapped.imageUrl} alt={col.name} className="w-full h-full object-cover" />
@@ -795,18 +824,170 @@ export function BrandSettingsPanel({
                     />
                     <input
                       type="text"
-                      defaultValue={state.connections.shopify.shopDomain}
+                      value={oauthShopInput}
+                      onChange={(e) => setOauthShopInput(e.target.value)}
                       onBlur={(e) => onSaveWorkspace({ connections: { shopify: { shopDomain: e.target.value } } })}
-                      placeholder="store.myshopify.com"
+                      placeholder="your-store.myshopify.com"
                       className="px-3 py-2 rounded-xl border border-indigo-100 bg-white font-mono"
                     />
                     <input
                       type="password"
                       value={liveShopifyToken}
                       onChange={(e) => setLiveShopifyToken(e.target.value)}
-                      placeholder="Shopify Admin Token (shpat_...)"
+                      placeholder="Shopify Token (可选，推荐用下方一键授权)"
                       className="px-3 py-2 rounded-xl border border-indigo-100 bg-white font-mono"
                     />
+                  </div>
+
+                  {/* Shopify OAuth Redirect Authorization Card (Recommended) */}
+                  <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-50/80 to-white border border-indigo-200/80 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="font-bold text-[#171923] text-xs flex items-center gap-1.5">
+                          <span>🔗</span>
+                          <span>
+                            {lang === "zh"
+                              ? "Shopify 一键跳转授权（推荐 · 免手动找 Token）"
+                              : "Shopify 1-Click OAuth Redirect (Recommended)"}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-[#5f6678] mt-0.5">
+                          {lang === "zh"
+                            ? "只需在 Shopify Dev Dashboard 填一次 Client ID / Secret 与下方回调地址，以后所有店铺点按钮跳转授权即可自动拿到 Token，同时解锁 POD 上架 + SEO 博客推草稿。"
+                            : "Configure Client ID & Secret once, then connect any Shopify store via OAuth redirect."}
+                        </p>
+                      </div>
+                      <span
+                        className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full ${
+                          oauthInfo?.configured
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-amber-50 text-amber-700"
+                        }`}
+                      >
+                        {oauthInfo?.configured
+                          ? lang === "zh"
+                            ? `App 已配置 (${oauthInfo.clientIdMasked})`
+                            : `App Ready (${oauthInfo.clientIdMasked})`
+                          : lang === "zh"
+                          ? "待填 Client ID / Secret"
+                          : "Needs App Keys"}
+                      </span>
+                    </div>
+
+                    {oauthInfo?.callbackUrl && (
+                      <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-indigo-100 text-[11px]">
+                        <div className="min-w-0">
+                          <span className="text-[#7b849b] mr-1.5">
+                            {lang === "zh" ? "回调地址 (Allowed redirection URL):" : "Redirect URL:"}
+                          </span>
+                          <code className="font-mono text-[#5b5ce6] break-all">{oauthInfo.callbackUrl}</code>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard?.writeText(oauthInfo.callbackUrl);
+                            setOauthMsg(lang === "zh" ? "已复制回调地址" : "Copied redirect URL");
+                          }}
+                          className="shrink-0 px-2.5 py-1 rounded-full bg-indigo-50 text-[#5b5ce6] font-semibold hover:bg-indigo-100 cursor-pointer"
+                        >
+                          {lang === "zh" ? "复制" : "Copy"}
+                        </button>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <input
+                        type="text"
+                        value={oauthClientId}
+                        onChange={(e) => setOauthClientId(e.target.value)}
+                        placeholder={
+                          oauthInfo?.clientIdMasked
+                            ? `Client ID (${oauthInfo.clientIdMasked})`
+                            : "Shopify App Client ID"
+                        }
+                        className="px-3 py-2 rounded-xl border border-indigo-100 bg-white font-mono text-xs"
+                      />
+                      <input
+                        type="password"
+                        value={oauthClientSecret}
+                        onChange={(e) => setOauthClientSecret(e.target.value)}
+                        placeholder={
+                          oauthInfo?.hasClientSecret
+                            ? "Client Secret (已保存，留空不变)"
+                            : "Shopify App Client Secret (shpss_...)"
+                        }
+                        className="px-3 py-2 rounded-xl border border-indigo-100 bg-white font-mono text-xs"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={savingOauth || (!oauthClientId.trim() && !oauthClientSecret.trim())}
+                        onClick={async () => {
+                          setSavingOauth(true);
+                          setOauthMsg("");
+                          try {
+                            const res = await fetch("/api/shopify/oauth/config", {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({
+                                clientId: oauthClientId,
+                                clientSecret: oauthClientSecret,
+                              }),
+                            });
+                            const data = await res.json();
+                            if (res.ok) {
+                              setOauthInfo((prev) => ({
+                                callbackUrl: prev?.callbackUrl || `${window.location.origin}/api/shopify/oauth/callback`,
+                                configured: data.configured,
+                                clientIdMasked: data.clientIdMasked,
+                                hasClientSecret: data.hasClientSecret,
+                              }));
+                              setOauthClientId("");
+                              setOauthClientSecret("");
+                              setOauthMsg(lang === "zh" ? "App 凭证已保存，现在可以点右侧按钮跳转授权！" : "Saved! Ready to authorize.");
+                            } else {
+                              setOauthMsg(data.error || "保存失败");
+                            }
+                          } finally {
+                            setSavingOauth(false);
+                          }
+                        }}
+                        className="px-3.5 py-2 rounded-full bg-white border border-indigo-200 text-[#2d3345] font-semibold hover:bg-indigo-50 cursor-pointer disabled:opacity-50"
+                      >
+                        {savingOauth
+                          ? lang === "zh"
+                            ? "保存中..."
+                            : "Saving..."
+                          : lang === "zh"
+                          ? "保存 App 凭证"
+                          : "Save App Keys"}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const targetShop = oauthShopInput.trim();
+                          if (!targetShop) {
+                            setOauthMsg(lang === "zh" ? "请先在上方填入你的店铺域名（xxx.myshopify.com）" : "Enter your .myshopify.com domain first");
+                            return;
+                          }
+                          if (!oauthInfo?.configured) {
+                            setOauthMsg(lang === "zh" ? "请先填入并保存 Shopify App 的 Client ID 和 Client Secret" : "Save Client ID & Secret first");
+                            return;
+                          }
+                          window.location.href = `/api/shopify/oauth/start?shop=${encodeURIComponent(targetShop)}`;
+                        }}
+                        className="btn-gradient px-4 py-2 rounded-full text-xs font-semibold cursor-pointer shadow-sm"
+                      >
+                        {lang === "zh" ? "🔗 跳转 Shopify 一键授权" : "🔗 Authorize via Shopify OAuth"}
+                      </button>
+
+                      {oauthMsg && (
+                        <span className="text-[11px] font-medium text-[#5b5ce6]">{oauthMsg}</span>
+                      )}
+                    </div>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <button

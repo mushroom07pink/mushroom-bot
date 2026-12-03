@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
+import { ImageGenProgressBar, useImageGenProgress } from "@/components/ImageGenProgress";
 
 interface MetaPack {
   id: string;
@@ -96,6 +97,7 @@ export function MetaAdsPanel({
 
   const [launching, setLaunching] = useState(false);
   const [launchResults, setLaunchResults] = useState<LaunchResult[]>([]);
+  const metaUploadProg = useImageGenProgress(launching, Math.max(15, selectedFiles.length * 4), isZh, "sync");
 
   // AI Ad Copy Studio (SCALE Skills) state
   const [copyBrand, setCopyBrand] = useState("left-glowing");
@@ -758,11 +760,23 @@ export function MetaAdsPanel({
             className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#1877F2] to-indigo-600 hover:opacity-95 disabled:opacity-45 text-white text-sm font-semibold shadow-sm flex items-center gap-2"
           >
             {launching ? <Loader2 className="w-4 h-4 animate-spin" /> : <PauseCircle className="w-4 h-4" />}
-            {isZh
+            {launching
+              ? `${isZh ? "正在批量上传 Meta 广告" : "Uploading to Meta"} · ${metaUploadProg.pct}%`
+              : isZh
               ? `批量推送 ${selectedFiles.length} 条广告到 Meta（${launchPaused ? "Paused" : "Active"}）`
               : `Launch ${selectedFiles.length} Ads to Meta (${launchPaused ? "Paused" : "Active"})`}
           </button>
         </div>
+
+        {launching && (
+          <div className="mt-3">
+            <ImageGenProgressBar
+              pct={metaUploadProg.pct}
+              stage={metaUploadProg.stage}
+              elapsedSec={metaUploadProg.elapsedSec}
+            />
+          </div>
+        )}
 
         {launchResults.length > 0 && (
           <div className="mt-3 p-3 rounded-xl bg-white/80 border border-black/10 space-y-1 text-xs">

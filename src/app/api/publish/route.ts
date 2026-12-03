@@ -3,7 +3,7 @@ import path from "path";
 import { NextResponse } from "next/server";
 import { compositeDesignOnMockup } from "@/lib/mockup-engine";
 import { PrintifyClient } from "@/lib/printify";
-import { ShopifyClient } from "@/lib/shopify";
+import { getValidShopifyToken, ShopifyClient } from "@/lib/shopify";
 import {
   getLocalSecrets,
   getWorkspaceState,
@@ -19,10 +19,9 @@ export async function POST(request: Request) {
   const secrets = getLocalSecrets();
   const printifyToken: string =
     body.printifyToken || secrets.printifyToken || process.env.PRINTIFY_API_TOKEN || "";
-  const shopifyToken: string =
-    body.shopifyToken || secrets.shopifyToken || process.env.SHOPIFY_ADMIN_ACCESS_TOKEN || "";
-
   const state = await getWorkspaceState();
+  const shopifyToken: string =
+    body.shopifyToken || (await getValidShopifyToken(state.connections.shopify.shopDomain)) || "";
   const bs = state.brandSettings;
   const designs = state.designs.filter((d) => designIds.includes(d.id));
   const enabledMockups = state.mockupTemplates.filter((m) => m.enabled);

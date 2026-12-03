@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
+import { DATA_ROOT, getWorkspaceState } from "@/lib/store";
 
 const BRANDS_ROOT =
   process.env.BRANDS_ROOT_DIR ||
@@ -17,9 +18,73 @@ interface AdVariant {
   description: string;
 }
 
+/**
+ * Pure, niche-agnostic Direct Response Meta Ad Copy & Hook Methodology
+ * (distilled from SCALE 10-Framework Hook Writer + Static Ad Copy Triad).
+ * Adapts dynamically to ANY brand, ANY niche, and ANY target persona.
+ */
+const UNIVERSAL_DR_METHODOLOGY = `
+=== UNIVERSAL 10-FRAMEWORK DIRECT RESPONSE AD COPY METHODOLOGY (NICHE-AGNOSTIC) ===
+
+CORE PRINCIPLE:
+- Brand DNA / Strategy = WHAT you write about (differentiators, product proof, category positioning).
+- Brand Voice = HOW you write (sentence length, punctuation, formality, Do/Don't word lists).
+- ICP / Audience = WHO you write to (observed daily pain, real voice-of-customer phrasing, buying triggers, objections).
+
+THE 10 PROVEN DIRECT RESPONSE HOOK FRAMEWORKS:
+1. Problem-Solution (Cold): [Observed specific daily pain] -> [implied solution without revealing all]
+2. Curiosity Gap (Cold/Clicks): [Specific open information loop] -> [implied valuable reveal]
+3. Bold Claim (Cold/Proof): [Specific provable spec, material, or concrete outcome] -> [credibility anchor]
+4. Social Proof (Warm/Retargeting): [Specific customer quote or real reaction] -> [implied "you could too"]
+5. Before/After (Warm): [Relatable current state] -> [achievable desired daily state]
+6. Us vs Them (Mid-Funnel/Differentiation): [What generic mass-market alternatives get wrong — never name competitors] -> [what this brand does instead]
+7. Question (Mid-Funnel): [Mind-reading question the buyer is already asking themselves] -> [implied answer]
+8. Contrarian (Cold/Authority): [Challenge a widely held category cliché] -> [smart, defensible alternative]
+9. Urgency (Bottom-Funnel/Retargeting): [Genuine seasonal, gifting, or ritual reason to act now — NEVER fake countdown hype]
+10. Storytelling (Cold/Emotional): [Specific visual moment or lived scene] -> [natural bridge to the product]
+
+META AD COPY TRIAD & SYMBOL DISCIPLINE:
+- Primary Text (正文):
+  1) Open with a 1–2 sentence scroll-stopping hook (works in the first 3 seconds of attention).
+  2) Follow with 2–3 crisp, scannable proof lines using concrete physical/material details (fabric weight, craft, fit, use-case) rather than vague adjectives.
+  3) Tasteful Symbols: weave in 2–4 clean, charming, niche-appropriate editorial symbols (e.g. minimal typographic markers like ✦ ◌ 〰 · paired with 1–2 subtle category-matched icons) to improve visual rhythm and thumb-stop appeal — NEVER spammy dropshipping clusters (never 🔥😱💯🚨).
+  4) Close with 1 grounded brand-true sign-off line.
+- Headline (标题): <= 40 characters (ideally under 8 words), punchy identity/benefit anchor + 1 tasteful symbol.
+- Description (描述): <= 35 characters, concrete material/price/shipping/trust proof + 1 subtle separator.
+
+STRICT ANTI-CLICHÉ GUARDRAILS:
+- NEVER write generic openers like "Shop now", "Limited time offer", "High quality", or "Check this out".
+- NEVER make unverified medical or clinical cure claims.
+- NEVER stack exclamation marks (!!!) or fake urgency countdowns.
+`;
+
 function readBrandFile(brandSlug: string, rel: string): string {
   const p = path.join(BRANDS_ROOT, brandSlug, "brand", rel);
   return fs.existsSync(p) ? fs.readFileSync(p, "utf-8") : "";
+}
+
+function readStep1StrategyContext(brandId: string): string {
+  const safeId = brandId.replace(/[^a-zA-Z0-9_-]/g, "_");
+  const strategyPath = path.join(DATA_ROOT, "strategies", `${safeId}.json`);
+  if (!fs.existsSync(strategyPath)) return "";
+  try {
+    const st = JSON.parse(fs.readFileSync(strategyPath, "utf-8"));
+    return JSON.stringify(
+      {
+        brandName: st.brandName,
+        niche: st.niche,
+        positioning: st.positioning,
+        brandVoice: st.brandVoice,
+        icp: st.icp,
+        differentiators: st.differentiators,
+        forbiddenTones: st.forbiddenTones,
+      },
+      null,
+      2
+    ).slice(0, 3200);
+  } catch {
+    return "";
+  }
 }
 
 function listAvailableBrands() {
@@ -38,80 +103,74 @@ function listAvailableBrands() {
 function loadOpenAiKey(): { apiKey: string; baseUrl: string } {
   let apiKey = process.env.OPENAI_API_KEY || "";
   let baseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
-  const seoEnv = "/Users/roo/.gemini/antigravity/scratch/seo-writer/.env";
-  if (!apiKey && fs.existsSync(seoEnv)) {
-    const raw = fs.readFileSync(seoEnv, "utf-8");
-    const mKey = raw.match(/^OPENAI_API_KEY=(.+)$/m);
-    const mUrl = raw.match(/^OPENAI_BASE_URL=(.+)$/m);
-    if (mKey) apiKey = mKey[1].trim().replace(/^["']|["']$/g, "");
-    if (mUrl) baseUrl = mUrl[1].trim().replace(/^["']|["']$/g, "");
+  const candidates = [
+    path.join(process.cwd(), ".env.local"),
+    path.join(process.cwd(), ".env"),
+    "/Users/roo/.gemini/antigravity/scratch/seo-writer/.env",
+  ];
+  for (const envPath of candidates) {
+    if (apiKey) break;
+    if (fs.existsSync(envPath)) {
+      const raw = fs.readFileSync(envPath, "utf-8");
+      const mKey = raw.match(/^OPENAI_API_KEY=(.+)$/m);
+      const mUrl = raw.match(/^OPENAI_BASE_URL=(.+)$/m);
+      if (mKey) apiKey = mKey[1].trim().replace(/^["']|["']$/g, "");
+      if (mUrl) baseUrl = mUrl[1].trim().replace(/^["']|["']$/g, "");
+    }
   }
   return { apiKey, baseUrl: baseUrl.replace(/\/$/, "") };
 }
 
-function buildFallbackVariants(brandSlug: string, product: string, persona: string): AdVariant[] {
-  const prod = product.trim() || "LG-21 APARIGRAHA (Art of Letting Go Tee)";
-  const pLabel = persona.trim() || "Mindful Maya";
-  if (brandSlug === "left-glowing") {
-    return [
-      {
-        id: "v1",
-        angle: "Us vs Them · Anti-Cliché",
-        persona: pLabel,
-        primaryText: `Most yoga tees shout what you're trying to quiet down.\n\nWe printed ${prod} on heavyweight 6.1 oz garment-dyed Comfort Colors 1717 cotton. Soft, broken-in from the first wear, and understated enough for the coffee run, the studio, and an afternoon with no plans.\n\nAfter the practice, the glow stays.`,
-        headline: "Aparigraha: the art of letting go.",
-        description: "6.1 oz Comfort Colors 1717 · Free exchanges",
-      },
-      {
-        id: "v2",
-        angle: "Contrarian · Post-Class Ritual",
-        persona: pLabel,
-        primaryText: `The best yoga shirt isn't made for sweating through a 90-degree flow. It's made for everything after — the slow walk home, the oat-milk coffee line, and a Sunday with nowhere to rush.\n\nMeet ${prod} in vintage washed Pepper (#5F605B).`,
-        headline: "A tee for everything after class.",
-        description: "Heavyweight pigment-dyed cotton",
-      },
-      {
-        id: "v3",
-        angle: "Somatic Question · 0.5s Pause",
-        persona: pLabel,
-        primaryText: `What are you still holding onto today that you could set down before dinner?\n\n${prod} pairs archival botanical etching with 6.1 oz broken-in cotton — a quiet wearable reminder to unclench your jaw and lengthen the exhale.`,
-        headline: "Heavyweight cotton. Quiet philosophy.",
-        description: "Left Glowing · Classical Yoga Tees",
-      },
-      {
-        id: "v4",
-        angle: "VoC Paradox · Authentic Depth",
-        persona: pLabel,
-        primaryText: `Trying harder to let go is the exact opposite of letting go.\n\nSometimes the practice is as simple as dropping your shoulders, exhaling longer than you inhale, and slipping into something soft and unhurried. Printed on Comfort Colors 1717.`,
-        headline: "Wear what you actually practice.",
-        description: "Vintage washed Pepper · Relaxed fit",
-      },
-      {
-        id: "v5",
-        angle: "Soulful Gifting · High AOV",
-        persona: "Thoughtful Tessa",
-        primaryText: `Looking for a gift for your yoga teacher or mindful friend that isn't another generic mug or loud slogan tee?\n\n${prod} features museum-grade botanical etching on relaxed, broken-in 6.1 oz cotton she will live in every weekend.`,
-        headline: "A mindful gift she will actually wear.",
-        description: "Relaxed unisex drape · S–3XL",
-      },
-    ];
-  }
+function buildUniversalFallbackVariants(
+  brandLabel: string,
+  product: string,
+  persona: string,
+  garmentName: string
+): AdVariant[] {
+  const prod = product.trim() || `${brandLabel} Flagship Graphic Tee`;
+  const pLabel = persona.trim() || "Core Brand Buyer";
+  const blank = garmentName || "heavyweight 6.1 oz garment-dyed cotton";
+
   return [
     {
       id: "v1",
-      angle: "Identity & Craft",
+      angle: "Us vs Them · Cold Prospecting",
       persona: pLabel,
-      primaryText: `Made for people who actually love ${brandSlug.replace(/-/g, " ")} — without the loud mass-market clichés.\n\n${prod} is printed on heavyweight 6.1 oz garment-dyed Comfort Colors 1717 cotton that feels broken-in from day one.`,
-      headline: `${prod.slice(0, 36)}`,
-      description: "Heavyweight 6.1 oz Comfort Colors 1717",
+      primaryText: `Most mass-market graphic tees in this niche feel loud, thin, and disposable. 〰\n\nWe created ${prod} with understated archival art on ${blank} — built to feel broken-in from the first wear.\n\n✦ Heavyweight structured drape (never sheer or clingy)\n◌ Soft vintage garment-dyed finish\n〰 Designed for people who actually live the craft`,
+      headline: `${prod.slice(0, 34)} ✦`,
+      description: `Heavyweight Cotton ◌ Built to Last`,
     },
     {
       id: "v2",
-      angle: "Giftable Quality",
+      angle: "Problem-Solution · Cold Prospecting",
       persona: pLabel,
-      primaryText: `Skip the thin novelty shirt that ends up in the back of the closet. ${prod} pairs understated archival artwork with vintage pigment-dyed heavyweight cotton built to last years.`,
-      headline: "Heavyweight cotton. Zero clichés.",
-      description: "Relaxed vintage fit · Printed to order",
+      primaryText: `Tired of scrolling endless generic clipart tees you would never actually wear out of the house. ◌\n\nMeet ${prod}:\n✦ Thoughtful, niche-true artwork with zero clichés\n◌ Printed on ${blank}\n〰 Relaxed unisex fit that only gets softer with every wash`,
+      headline: `Heavyweight Cotton. Zero Clichés. ✦`,
+      description: `Relaxed Unisex Fit 〰 Ships Fast`,
+    },
+    {
+      id: "v3",
+      angle: "Contrarian · Mid-Funnel Authority",
+      persona: pLabel,
+      primaryText: `The best niche apparel does not need to shout from across the room. 〰\n\nIt works like a quiet nod between people who genuinely care about the details. ${prod} pairs refined artwork with ${blank} you will reach for every weekend.`,
+      headline: `Made for People Who Know ◌`,
+      description: `Understated Craft ✦ Everyday Comfort`,
+    },
+    {
+      id: "v4",
+      angle: "Storytelling · Emotional Resonance",
+      persona: pLabel,
+      primaryText: `You know that one tee at the top of your drawer — the one you reach for on slow mornings, coffee runs, and unhurried weekends. ◌\n\nWe designed ${prod} on ${blank} to become that exact piece from day one. ✦`,
+      headline: `Your New Favorite Everyday Tee ✦`,
+      description: `Broken-In From Day One ◌ Unisex Fit`,
+    },
+    {
+      id: "v5",
+      angle: "Thoughtful Gift · High AOV / Retargeting",
+      persona: pLabel,
+      primaryText: `Looking for a gift that feels genuinely personal — not another forgettable mug or generic novelty item. ✦\n\n${prod} combines meaningful niche storytelling with ${blank} and an effortless relaxed unisex fit.\n\n◌ Fair warning: most people end up keeping one for themselves too. 〰`,
+      headline: `A Gift They Will Actually Wear ✦`,
+      description: `Easy Relaxed Sizing ◌ Boutique Quality`,
     },
   ];
 }
@@ -124,40 +183,51 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const ws = await getWorkspaceState();
     const body = await request.json();
-    const brandSlug = String(body.brandSlug || "left-glowing").trim();
+    const brandSlug = String(body.brandSlug || ws.activeBrandId || "default").trim();
     const mode = String(body.mode || "ad_variants") as "ad_variants" | "hooks_20" | "ugc_script";
-    const product = String(body.product || "LG-21 APARIGRAHA (Art of Letting Go Tee)").trim();
-    const persona = String(body.persona || "Mindful Maya").trim();
+    const product = String(body.product || `${ws.brandSettings.brandName} Flagship Tee`).trim();
+    const persona = String(body.persona || "Core Target Customer").trim();
     const extraNote = String(body.extraNote || "").trim();
 
     const dna = readBrandFile(brandSlug, "brand-dna.md").slice(0, 2600);
     const voice = readBrandFile(brandSlug, "brand-voice.md").slice(0, 2600);
     const icp = readBrandFile(brandSlug, "icp-cards.md").slice(0, 2600);
+    const step1Strategy = readStep1StrategyContext(ws.activeBrandId || brandSlug);
 
+    const brandLabel = ws.brandSettings.brandName || brandSlug.replace(/-/g, " ");
+    const garmentName = ws.brandSettings.garmentName || "Comfort Colors 1717 (6.1 oz garment-dyed cotton)";
     const { apiKey, baseUrl } = loadOpenAiKey();
 
     if (apiKey) {
-      const systemPrompt = `You are a senior DTC performance copywriter following the SCALE AI skills system.
-You MUST obey the brand's exact Brand DNA, Brand Voice (Do/Don't word lists, zero exclamation marks if forbidden, zero emojis if forbidden), and ICP Voice-of-Customer phrases.
+      const systemPrompt = `You are a senior DTC performance copywriter applying a pure, universal Direct Response methodology to ANY brand and ANY niche.
+Always adapt 100% to the active brand's own niche, voice, and ICP below — never introduce assumptions from any other category.
 
-=== BRAND DNA ===
-${dna || `Brand: ${brandSlug}`}
+${UNIVERSAL_DR_METHODOLOGY}
 
-=== BRAND VOICE ===
-${voice || "Grounded, understated, tactile, zero hype."}
+=== ACTIVE BRAND CONTEXT ===
+Brand Name: ${brandLabel}
+Garment Blank: ${garmentName}
 
-=== ICP CARDS ===
-${icp || `Target persona: ${persona}`}`;
+${step1Strategy ? `=== STEP 1 STRATEGY (LIVE) ===\n${step1Strategy}\n` : ""}
+${dna ? `=== BRAND DNA ===\n${dna}\n` : ""}
+${voice ? `=== BRAND VOICE ===\n${voice}\n` : ""}
+${icp ? `=== ICP CARDS ===\n${icp}\n` : ""}`;
 
       const userPrompt =
         mode === "ad_variants"
-          ? `Generate 5 distinct Meta Static Ad copy variations for "${product}" targeting "${persona}". ${extraNote}
-Return STRICT JSON ONLY: {"variants":[{"id":"v1","angle":"...","persona":"...","primaryText":"...","headline":"(<=40 chars)","description":"(<=35 chars)"}]}`
+          ? `Using the 10-Framework Direct Response Methodology, generate 5 distinct high-converting Meta Ad Copy Triads (covering Us vs Them, Problem-Solution, Contrarian, Storytelling, and Social Proof / Gifting) for "${product}" targeting "${persona}". ${extraNote}
+Include tasteful, niche-appropriate editorial symbols (e.g. ✦ ◌ 〰 plus 1–2 subtle category-matched icons) for visual rhythm, while respecting the brand's tone and avoiding spammy hype.
+Return STRICT JSON ONLY: {"variants":[{"id":"v1","angle":"Framework · Funnel Stage","persona":"...","primaryText":"(Hook + scannable proof lines with tasteful symbols + closing line)","headline":"(<=40 chars + 1 subtle symbol)","description":"(<=35 chars concrete proof)"}]}`
           : mode === "hooks_20"
-          ? `Generate 20 Meta ad hooks (2 per framework across all 10 DR frameworks: Problem-Solution, Curiosity Gap, Bold Claim, Social Proof, Before/After, Us vs Them, Question, Contrarian, Urgency, Storytelling) for "${product}" targeting "${persona}". ${extraNote}
+          ? `Using the 10-Framework Direct Response Methodology, generate:
+1. 20 Meta ad hooks (2 per framework across all 10 DR frameworks: Problem-Solution, Curiosity Gap, Bold Claim, Social Proof, Before/After, Us vs Them, Question, Contrarian, Urgency, Storytelling) for "${product}" targeting "${persona}".
+2. A "Top 5 Recommendations" section (1-sentence rationale per pick).
+3. Full ready-to-launch Meta Ad Copy Triads (Primary Text + Headline + Description with tasteful niche-appropriate symbols) for those Top 5 hooks.
+${extraNote}
 Return clean Markdown.`
-          : `Write a 20-second quiet-luxury Reels/UGC script for "${product}" targeting "${persona}" using the 6-part DR formula (Hook 0-3s, Problem 3-7s, Solution 7-10s, Value Prop 10-14s, Social Proof 14-17s, CTA 17-20s) with Shot Direction, Spoken Line, and On-Screen Text. ${extraNote}
+          : `Write a 20-second native-feeling UGC / Reels ad script for "${product}" targeting "${persona}" using the 6-part Direct Response formula (Hook 0-3s, Problem 3-7s, Solution 7-10s, Value Prop 10-14s, Social Proof 14-17s, CTA 17-20s) with Shot Direction, Spoken Line, and On-Screen Text. ${extraNote}
 Return clean Markdown.`;
 
       try {
@@ -192,46 +262,38 @@ Return clean Markdown.`;
           }
         }
       } catch {
-        // Fall through cleanly to grounded brand fallback
+        // Fall through cleanly to universal methodology fallback
       }
     }
 
-    // Grounded Brand-Foundation Fallback (always works even offline)
+    // Pure universal methodology fallback (zero niche hardcoding)
+    const fallbackVariants = buildUniversalFallbackVariants(brandLabel, product, persona, garmentName);
     if (mode === "ad_variants") {
       return NextResponse.json({
         ok: true,
         mode,
-        source: "brand-foundation-preset",
-        variants: buildFallbackVariants(brandSlug, product, persona),
+        source: "universal-dr-methodology",
+        variants: fallbackVariants,
       });
     }
     if (mode === "hooks_20") {
-      const hooksFile = path.join(BRANDS_ROOT, brandSlug, "hooks");
-      if (fs.existsSync(hooksFile)) {
-        const latest = fs.readdirSync(hooksFile).filter((f) => f.endsWith(".md")).sort().pop();
-        if (latest) {
-          return NextResponse.json({
-            ok: true,
-            mode,
-            source: `saved-hooks:${latest}`,
-            markdown: fs.readFileSync(path.join(hooksFile, latest), "utf-8"),
-          });
-        }
-      }
       return NextResponse.json({
         ok: true,
         mode,
-        source: "brand-foundation-preset",
-        markdown: buildFallbackVariants(brandSlug, product, persona)
-          .map((v, i) => `${i + 1}. **[${v.angle}]** ${v.primaryText.split("\n")[0]}`)
-          .join("\n\n"),
+        source: "universal-dr-methodology",
+        markdown: fallbackVariants
+          .map(
+            (v, i) =>
+              `### ${i + 1}. ${v.angle}\n**Primary Text:**\n${v.primaryText}\n\n**Headline:** ${v.headline}\n\n**Description:** ${v.description}`
+          )
+          .join("\n\n---\n\n"),
       });
     }
     return NextResponse.json({
       ok: true,
       mode,
-      source: "brand-foundation-preset",
-      markdown: `### 20s Quiet-Luxury Reels Script — ${product} (${persona})\n\n- **[HOOK · 0:00-0:03]** Close-up sunlit hands smoothing heavyweight Pepper (#5F605B) cotton. On-screen: *"Most yoga tees shout what you're trying to quiet down."*\n- **[PROBLEM · 0:03-0:07]** Creator sips oat-milk coffee post-class. VO: *"Thin clichés lose shape in two washes and never feel like your real practice."*\n- **[SOLUTION · 0:07-0:11]** Cut to crisp APARIGRAHA ginkgo engraving. VO: *"We printed classical non-grasping art on 6.1 oz garment-dyed Comfort Colors 1717."*\n- **[VALUE PROP · 0:11-0:15]** Relaxed drape shot over linen pants. VO: *"Broken-in softness from day one — built for everything after savasana."*\n- **[CTA · 0:15-0:20]** Text: *"After the practice, the glow stays. Shop Pepper (#5F605B) · $35.95."*`,
+      source: "universal-dr-methodology",
+      markdown: `### 20s Direct-Response UGC Script — ${product} (${persona})\n\n- **[HOOK · 0:00-0:03]** Tactile close-up of ${garmentName} fabric texture. On-screen: *"Most tees in this space shout. This one speaks quietly."*\n- **[PROBLEM · 0:03-0:07]** Creator contrasts a thin generic tee vs heavyweight cotton. VO: *"Thin mass-market prints lose shape in two washes and never match your actual taste."*\n- **[SOLUTION · 0:07-0:11]** Reveal crisp chest artwork of ${product}. VO: *"That is why ${brandLabel} prints understated art on ${garmentName}."*\n- **[VALUE PROP · 0:11-0:15]** Natural lifestyle fit check. VO: *"Broken-in softness from day one with a relaxed unisex drape."*\n- **[CTA · 0:15-0:20]** On-screen: *"${product} ✦ Tap to see all colors."*`,
     });
   } catch (err) {
     return NextResponse.json(

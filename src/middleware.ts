@@ -25,6 +25,7 @@ export function middleware(request: NextRequest) {
   if (
     pathname.startsWith("/login") ||
     pathname.startsWith("/api/auth") ||
+    pathname.startsWith("/api/shopify/oauth/callback") ||
     pathname.startsWith("/_next") ||
     pathname === "/favicon.ico"
   ) {

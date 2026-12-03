@@ -15,12 +15,16 @@ build/
 *.key
 *.pem
 openai-key.txt
+data/.secrets.json
 
 # Runtime heavy media (persisted on cloud Volume at /app/data)
 data/uploads/*
 !data/uploads/.gitkeep
 data/output/*
 !data/output/.gitkeep
+data/mockups/blank-master-*
+data/mockups/.masks/
+scripts/vision-seg-shirt
 
 # Misc
 .DS_Store

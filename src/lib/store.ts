@@ -26,6 +26,11 @@ const SECRETS_PATH = path.join(DATA_ROOT, ".secrets.json");
 export interface LocalSecrets {
   printifyToken?: string;
   shopifyToken?: string;
+  shopifyRefreshToken?: string;
+  shopifyTokenExpiresAt?: number;
+  shopifyDomain?: string;
+  shopifyClientId?: string;
+  shopifyClientSecret?: string;
   removeBgKey?: string;
 }
 
@@ -48,6 +53,21 @@ export function saveLocalSecrets(patch: Partial<LocalSecrets>): LocalSecrets {
   }
   if (patch.shopifyToken !== undefined && patch.shopifyToken.trim()) {
     next.shopifyToken = patch.shopifyToken.trim();
+  }
+  if (patch.shopifyRefreshToken !== undefined && patch.shopifyRefreshToken.trim()) {
+    next.shopifyRefreshToken = patch.shopifyRefreshToken.trim();
+  }
+  if (typeof patch.shopifyTokenExpiresAt === "number") {
+    next.shopifyTokenExpiresAt = patch.shopifyTokenExpiresAt;
+  }
+  if (patch.shopifyDomain !== undefined && patch.shopifyDomain.trim()) {
+    next.shopifyDomain = patch.shopifyDomain.trim();
+  }
+  if (patch.shopifyClientId !== undefined && patch.shopifyClientId.trim()) {
+    next.shopifyClientId = patch.shopifyClientId.trim();
+  }
+  if (patch.shopifyClientSecret !== undefined && patch.shopifyClientSecret.trim()) {
+    next.shopifyClientSecret = patch.shopifyClientSecret.trim();
   }
   if (patch.removeBgKey !== undefined && patch.removeBgKey.trim()) {
     next.removeBgKey = patch.removeBgKey.trim();

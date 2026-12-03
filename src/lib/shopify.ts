@@ -6,7 +6,69 @@
  * 3. Theme templateSuffix, SEO tags, and Color Swatch Metaobjects
  */
 
+import { getLocalSecrets, saveLocalSecrets } from "./store";
+
 const SHOPIFY_API_VERSION = "2025-01";
+
+/**
+ * Returns a fresh valid Shopify Admin access token.
+ * Automatically rotates expiring offline tokens (Shopify 2026 requirement)
+ * using the stored refresh_token whenever within 3 minutes of expiry.
+ */
+export async function getValidShopifyToken(shopDomain?: string): Promise<string> {
+  const secrets = getLocalSecrets();
+  const token = secrets.shopifyToken || process.env.SHOPIFY_ADMIN_ACCESS_TOKEN || "";
+  if (!token) return "";
+
+  const expiresAt = secrets.shopifyTokenExpiresAt || 0;
+  const refreshToken = secrets.shopifyRefreshToken || "";
+  const clientId = process.env.SHOPIFY_CLIENT_ID || secrets.shopifyClientId || "";
+  const clientSecret = process.env.SHOPIFY_CLIENT_SECRET || secrets.shopifyClientSecret || "";
+  const shop = (shopDomain || secrets.shopifyDomain || "")
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, "")
+    .replace(/\/.*$/, "");
+
+  const needsRefresh = Boolean(refreshToken && expiresAt > 0 && Date.now() >= expiresAt - 180_000);
+  if (!needsRefresh || !clientId || !clientSecret || !shop) {
+    return token;
+  }
+
+  try {
+    const form = new URLSearchParams({
+      grant_type: "refresh_token",
+      client_id: clientId,
+      client_secret: clientSecret,
+      refresh_token: refreshToken,
+    });
+    const res = await fetch(`https://${shop}/admin/oauth/access_token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form.toString(),
+    });
+    if (!res.ok) {
+      console.error("[Shopify OAuth] refresh_token failed:", await res.text());
+      return token;
+    }
+    const json = (await res.json()) as {
+      access_token?: string;
+      refresh_token?: string;
+      expires_in?: number;
+    };
+    if (json.access_token) {
+      saveLocalSecrets({
+        shopifyToken: json.access_token,
+        shopifyRefreshToken: json.refresh_token || refreshToken,
+        shopifyTokenExpiresAt: Date.now() + (json.expires_in || 3600) * 1000,
+      });
+      return json.access_token;
+    }
+  } catch (err) {
+    console.error("[Shopify OAuth] refresh error:", err);
+  }
+  return token;
+}
 
 export class ShopifyClient {
   private domain: string;
@@ -171,5 +233,66 @@ export class ShopifyClient {
         })),
       }
     );
+  }
+
+  async createBlogArticleDraft(input: {
+    title: string;
+    bodyHtml: string;
+    summary?: string;
+    handle?: string;
+    authorName?: string;
+    tags?: string[];
+    imageUrl?: string;
+    imageAlt?: string;
+  }): Promise<{ id: string; handle: string; blogTitle: string }> {
+    const blogsData = await this.graphql<{
+      blogs: { edges: { node: { id: string; title: string; handle: string } }[] };
+    }>(`query { blogs(first: 10) { edges { node { id title handle } } } }`);
+
+    const blog = blogsData.blogs.edges[0]?.node;
+    if (!blog) {
+      throw new Error("Shopify 店铺里还没有博客栏目（请先在 Online Store → Blog posts 创建一个默认博客）");
+    }
+
+    const res = await this.graphql<{
+      articleCreate: {
+        article: { id: string; handle: string } | null;
+        userErrors: { field?: string[]; message: string }[];
+      };
+    }>(
+      `mutation ArticleCreate($article: ArticleCreateInput!) {
+        articleCreate(article: $article) {
+          article { id handle }
+          userErrors { field message }
+        }
+      }`,
+      {
+        article: {
+          blogId: blog.id,
+          title: input.title,
+          body: input.bodyHtml,
+          summary: input.summary || undefined,
+          handle: input.handle || undefined,
+          author: { name: input.authorName || "Left Glowing Editorial" },
+          isPublished: false,
+          tags: input.tags?.length ? input.tags : undefined,
+          image: input.imageUrl
+            ? { url: input.imageUrl, altText: input.imageAlt || input.title }
+            : undefined,
+        },
+      }
+    );
+
+    if (res.articleCreate.userErrors?.length) {
+      throw new Error(res.articleCreate.userErrors.map((e) => e.message).join("; "));
+    }
+    if (!res.articleCreate.article) {
+      throw new Error("Shopify articleCreate returned null");
+    }
+    return {
+      id: res.articleCreate.article.id,
+      handle: res.articleCreate.article.handle,
+      blogTitle: blog.title,
+    };
   }
 }
