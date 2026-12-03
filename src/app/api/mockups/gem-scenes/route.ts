@@ -72,10 +72,12 @@ NON-NEGOTIABLE RULES:
    - NEAT STRAIGHT FLAT: "Clean, neat straight-sided unisex flat-lay silhouette with symmetrical shoulders and rolled cuffs; upper 80% completely flat and wrinkle-free, with only a very subtle tidy hem softness at the bottom."
    - TIDY BOTTOM FOLD: "Clean, neat straight-sided unisex flat-lay silhouette (no waist pinching); upper 80% completely smooth and flat, with 1–2 gentle, tidy natural creases strictly near the bottom 20% hem."
    - CRISP EDITORIAL FLAT: "Crisp, neatly steamed straight-cut unisex flat-lay silhouette with straight parallel torso sides, symmetrical rolled cuffs, and flat smooth chest."
-3. EXACT PROP PLACEMENT ARCHITECTURE (TIDY OUTER MARGINS):
-   - Place 3 to 5 authentic smaller-scale boutique props neatly along the outer left and right margins with clean breathing room—NEVER overlapping or touching the shirt.
-   - All props must be 100% thematically authentic to the specific niche and visually cohesive.
-4. BACKGROUND SURFACE & EVEN STUDIO LIGHT: Neutral matte woven linen, light travertine stone, light oak wood, or bamboo under 100% even, color-accurate overhead diffused studio softbox lighting (ZERO sunlight beams, ZERO window shadows, ZERO color cast).
+3. LOW-CPC PROP DISCIPLINE (STRICT — MAX 2–3 SMALL CORNER PROPS):
+   - Maximum 2–3 small, true-to-scale props placed STRICTLY in the extreme bottom-left and bottom-right corners (leaving the central 14-inch shirt zone 100% unobstructed so eyes land on the chest design first!).
+   - NEVER clutter or stack props. Every prop must be 100% authentic to the niche ("movie poster" instant audience recognition).
+4. AUTHENTIC REAL-WORLD BACKGROUND & MINIMAL SHADOWS:
+   - Use 4 radically DIFFERENT real-world surfaces across the 4 scenes (e.g., natural oak wood planks, rich dark walnut wood, coarse oatmeal linen, matte travertine stone, minimalist concrete, woven bamboo).
+   - 100% even neutral overhead diffused studio light with minimal, ultra-subtle shadows—ZERO harsh sunlight glare, ZERO window shadows, ZERO color cast.
 Return ONLY valid JSON.`;
 
 function loadEnvKey(varName: string): string {

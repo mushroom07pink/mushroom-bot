@@ -173,6 +173,7 @@ export function MockupMasterPanel({
   const [cpcBusySlot, setCpcBusySlot] = useState<number | null>(null);
   const [cpcRunningAll, setCpcRunningAll] = useState<boolean>(false);
   const [cpcShowBlankOnly, setCpcShowBlankOnly] = useState<Record<number, boolean>>({});
+  const [squintTestMode, setSquintTestMode] = useState<boolean>(false);
   const [historyGallery, setHistoryGallery] = useState<
     { filename: string; colorSlug: string; imageUrl: string; createdAt: string }[]
   >([]);
@@ -728,20 +729,63 @@ export function MockupMasterPanel({
           <section className="glass-card rounded-[24px] p-5 space-y-4 border border-indigo-200/80">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-indigo-50 text-[#5b5ce6]">
-                  <Trophy className="w-3.5 h-3.5" />
-                  {isZh ? "Facebook CPC 单变量测款纪律" : "Facebook CPC Single-Variable Protocol"}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-indigo-50 text-[#5b5ce6]">
+                    <Trophy className="w-3.5 h-3.5" />
+                    {isZh ? "Facebook 低 CPC 单变量测款纪律（CPC = CPM ÷ 1000 ÷ CTR）" : "Low-CPC Single-Variable Protocol"}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSquintTestMode((v) => !v)}
+                    className={`inline-flex items-center gap-1 text-[11px] font-bold px-3 py-1 rounded-full border cursor-pointer transition-all ${
+                      squintTestMode
+                        ? "bg-amber-500 text-white border-amber-500 shadow-xs"
+                        : "bg-white text-amber-800 border-amber-200 hover:bg-amber-50"
+                    }`}
+                    title={isZh ? "开启模糊模拟：检查 0.5 秒内眯着眼是否仍能一眼读懂胸口设计" : "Simulate 0.5s squint test"}
+                  >
+                    👁️ {squintTestMode ? (isZh ? "退出眯眼测试" : "Exit Squint Test") : isZh ? "0.5 秒眯眼测试" : "0.5s Squint Test"}
+                  </button>
+                </div>
                 <h2 className="text-base font-bold text-[#171923] mt-1.5">
                   {isZh
-                    ? "严格控制变量：同一件 T 恤颜色 + 同一张设计图 × 6–8 套不同场景与道具，跑出最低 CPC 冠军母版"
-                    : "Same Color + Same Design × 6–8 Different Scenes & Props to Find Your Lowest-CPC Winner"}
+                    ? "严格控制变量：同 1 色 + 同 1 设计 × 6 套大反差真实底材（94% 主角 T 恤 · ≤3 边缘小道具），跑出最低 CPC 冠军"
+                    : "Same Color + Same Design × 6 High-Contrast Real Surfaces (94% Hero Tee · ≤3 Edge Props)"}
                 </h2>
-                <p className="text-xs text-[#5f6678] mt-0.5">
-                  {isZh
-                    ? "所有 6–8 张空白母版永久保留，跑完 FB 广告选出点击率最高/CPC 最低的那张，点「🏆 设为冠军母版」即可自动同步全店复用！"
-                    : "Every blank master is retained. Crown the lowest-CPC winner to sync it as your permanent color master."}
-                </p>
+                <div className="flex flex-wrap items-center gap-1.5 mt-2 text-[10px]">
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-semibold">
+                    ✓ 94% 固定底衫主角（去领标·极淡阴影）
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 font-semibold">
+                    ✓ 最多 2–3 件外角小道具（中心 14 英寸留空）
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-semibold">
+                    ✓ 验证安全测款色：
+                  </span>
+                  {(["Pepper", "Black", "Moss", "Navy"] as const).map((safeName) => {
+                    const hit = supplierColors.find((c) => c.name.toLowerCase() === safeName.toLowerCase());
+                    if (!hit) return null;
+                    const active = activeCpcColor?.name.toLowerCase() === hit.name.toLowerCase();
+                    return (
+                      <button
+                        key={hit.name}
+                        type="button"
+                        onClick={() => setCpcColorName(hit.name)}
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border font-semibold cursor-pointer ${
+                          active
+                            ? "bg-[#5b5ce6] text-white border-[#5b5ce6]"
+                            : "bg-white text-[#2d3345] border-indigo-200 hover:bg-indigo-50"
+                        }`}
+                      >
+                        <span
+                          className="w-2.5 h-2.5 rounded-full border border-black/20"
+                          style={{ backgroundColor: hit.hex }}
+                        />
+                        {hit.name}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
@@ -970,7 +1014,13 @@ export function MockupMasterPanel({
                     {displayImg ? (
                       <>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={displayImg} alt={s.labelZh} className="w-full h-full object-cover" />
+                        <img
+                          src={displayImg}
+                          alt={s.labelZh}
+                          className={`w-full h-full object-cover transition-all duration-300 ${
+                            squintTestMode ? "blur-[2.5px] scale-[0.96]" : ""
+                          }`}
+                        />
                         {s.compositedDataUri && (
                           <button
                             type="button"
